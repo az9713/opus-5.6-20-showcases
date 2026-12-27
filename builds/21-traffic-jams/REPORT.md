@@ -26,21 +26,23 @@ The limits were in the test file before the model and did not change.
 | Same seed, two runs | equal | equal | pass |
 | Time step cut in half | wave speed changes less than 10 % | 0.04 % | pass |
 
-## City tests, 30 minutes, 3,000 cars (`node tools/city.test.mjs 30 3000`)
+## City tests, 30 minutes, 3,000 cars (`node tools/city.test.mjs 30 3000 '{"seed":7}'`)
 
-| Test | Limit | Seed 7 | Seed 11 | Seed 5 | |
-|---|---|---|---|---|---|
-| No NaN | 0 | 0 | 0 | 0 | pass |
-| Collision in the model (gap to the car in front below 0) | 0 | 0 | 0 | 0 | pass |
-| **Car bodies that touch, pairs** | 0 | **16** | **21** | **19** | **FAIL** |
-| Cars outside a lane | 0 | 0 | 0 | 0 | pass |
-| Cars on the wrong side | 0 | 0 | 0 | 0 | pass |
-| Longest time that a junction is blocked | less than 300 s | 76 s | 105 s | 83 s | pass |
-| Cars in minus cars out = change of the number | 0 faults | 0 | 0 | 0 | pass |
+| Test | Limit | Seed 7 | Seed 11 | Seed 5 | Seed 21 | Seed 33 | |
+|---|---|---|---|---|---|---|---|
+| No NaN | 0 | 0 | 0 | 0 | 0 | 0 | pass |
+| Collision in the model (gap to the car in front below 0) | 0 | 0 | 0 | 0 | 0 | 0 | pass |
+| Car bodies that touch, pairs | 0 | 0 | 0 | 0 | 0 | 0 | pass |
+| Cars outside a lane | 0 | 0 | 0 | 0 | 0 | 0 | pass |
+| Cars on the wrong side | 0 | 0 | 0 | 0 | 0 | 0 | pass |
+| Longest time that a junction is blocked | less than 300 s | 74 s | 85 s | 91 s | 87 s | 75 s | pass |
+| Cars in minus cars out = change of the number | 0 faults | 0 | 0 | 0 | 0 | 0 | pass |
 
-- The failed test is my own, stricter test. It compares the car bodies as rectangles (4.3 x 1.7 m) each half second, in all directions. In the detailed run (seed 7) all contacts are at two tight U-turns, where a car that turns back clips a car on the way in. About 8,700 cars pass through the city in that time. Before the last repair there were 65 to 123 pairs at more junctions.
-- 2 cars in 30 minutes had to stop in one step at a stop line.
-- Flow against density (`node tools/graph.test.mjs`): pass. It rises to 582 cars per hour and lane at 60 cars per kilometre, and falls to 306 at 121. This is the first 90 s after the streets are filled. After 5 minutes the curve is lower and becomes flat (about 295 at 34 to 43 cars per kilometre); my runs of that type stop at 5,000 cars and do not show a fall.
+- The test of the car bodies compares rectangles in all directions, ten times per second. The rectangle is 4.5 m long, the full length of a car in the model, and 1.7 m wide. In the version before this one the test failed (16, 21 and 19 pairs with seeds 7, 11 and 5). It then looked only two times per second, with 4.3 m. The limit was always 0.
+- All those contacts were at two tight U-turns, where a car that came out clipped a car on the way in. Now only one car at a time may be in a tight turn. The program finds these turns itself from the map: 6 of them. The more exact test then found one more place, a street corner. Cars there now stop 2.5 m earlier (0.5 m at one other street).
+- Five runs are not a proof for each possible position of cars. They are about 44,000 trips through the city without a contact.
+- 2 to 5 cars in 30 minutes had to stop in one step at a stop line.
+- Flow against density (`node tools/graph.test.mjs`): pass. It rises to 582 cars per hour and lane at 60 cars per kilometre, and falls to 306 at 121. This is the first 90 s after the streets are filled. After 5 minutes the curve is lower and becomes flat (about 294 to 302 at 34 to 43 cars per kilometre); my runs of that type stop at 5,000 cars and do not show a fall.
 
 ## Page tests with simulated input
 
@@ -61,13 +63,13 @@ Measured with this program, also when the result is not the expected one. City: 
 
 | Switch | Ring, 22 cars | City (10.6 km/h) |
 |---|---|---|
-| Reaction delay 0 s | still jams, after 336 s and not 174 s | 11.0 |
-| Following time 1.5 / 2 s | the jam melts in about 2 minutes | 10.2 / 9.5: a little slower |
-| Acceleration calm / nervous | jam sooner / no new jam, but an old one stays | 7.7 / 12.8 |
-| Fewer cars | 16: no jam. 18: first stop after 17 minutes | 1,000 cars: 21.0 |
-| No lane changes | no effect | 7.0 |
-| No signals | no effect | 9.8: slower |
-| Steady cars | one car removes the jam. With 24 or more cars it does not | 5 %: 9.3. 50 %: 6.0. They slow the city |
+| Reaction delay 0 s | still jams, after 336 s and not 174 s | 11.2 |
+| Following time 1.5 / 2 s | the jam melts in about 2 minutes | 10.1 / 9.5: a little slower |
+| Acceleration calm / nervous | jam sooner / no new jam, but an old one stays | 7.7 / 12.9 |
+| Fewer cars | 16: no jam. 18: first stop after 17 minutes | 1,000 cars: 21.2 |
+| No lane changes | no effect | 7.1 |
+| No signals | no effect | 9.7: slower |
+| Steady cars | one car removes the jam. With 24 or more cars it does not | 5 %: 9.2. 50 %: 6.0. They slow the city |
 
 After a change from 3,000 to 1,000 cars the city needs 15 to 20 minutes to become free. The old jams remain for some time.
 
@@ -85,7 +87,7 @@ Click a car that stands and press the button. The page follows the chain of stop
 - **Model:** Intelligent Driver Model with a reaction delay, and a lane-change rule of the MOBIL type.
 
 ## What is still wrong
-- Cars touch at two U-turns (see the failed test).
+- In a tight U-turn only one car goes at a time. This is a rule of mine, real drivers are less careful.
 - The frame rate and the look on the target GPU are not known.
 - a: the jam is about half of the ring, not one small cluster.
 - b: most red lines are queues at junctions. They are not all "jams from nothing" as on the ring. In grey the waves are visible, but less clear than in colour.
