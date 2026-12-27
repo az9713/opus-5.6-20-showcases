@@ -1,0 +1,34 @@
+<!doctype html><!-- This page contains three.js r188 (https://threejs.org), changed only by the packing tool.
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+Other credits: attributions.html in the project folder. --><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Two Street Circuits</title>
+<style>:root{--f:"Bahnschrift","DIN Alternate","Arial Narrow",Arial,sans-serif}html,body{margin:0;height:100%;overflow:hidden;background:#0b0d12;color:#edeef0;font:16px/1.4 var(--f)}canvas#c{display:block;width:100vw;height:100vh}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-size:22px;background:#0b0d12;z-index:3}#hud{position:fixed;inset:0;pointer-events:none;visibility:hidden;--u:calc(min(100vw,177.78vh)/1280)}[data-mode=play] #hud{visibility:visible}#hud canvas{position:absolute;inset:0;width:100%;height:100%}
+#panel{position:fixed;left:5vw;top:50%;transform:translateY(-50%);width:520px;max-width:88vw;max-height:94vh;overflow:auto;box-sizing:border-box;padding:26px 34px 24px;background:rgba(9,11,16,.90);visibility:hidden}[data-mode=start] #panel,[data-mode=pause] #panel{visibility:visible}
+h1{margin:0 0 4px;font-size:40px;line-height:1.05;font-weight:700}#panel p{margin:0 0 14px;color:#b6bcc6}.tr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}.tr button{text-align:left;background:#1a1f29;color:#edeef0;border:2px solid transparent;font-weight:400;font-size:16px;padding:10px 14px}.tr button b{display:block;font-size:20px}.tr button[aria-pressed=true]{border-color:#e8c01c;background:#232936}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 18px;margin:0 0 16px;font-size:15px}dt{color:#e8c01c;font-weight:600;white-space:nowrap}dd{margin:0}button{font:inherit;font-weight:700;font-size:19px;color:#14120a;background:#e8c01c;border:0;border-radius:2px;padding:11px 28px;cursor:pointer}button:hover{filter:brightness(1.12)}button:focus-visible{outline:3px solid #fff;outline-offset:2px}#again{background:#2a3140;color:#edeef0;margin-left:8px}[data-mode=start] #again{display:none}
+small{display:block;margin-top:14px;color:#8d95a3;font-size:12.5px}.film #hud{visibility:visible!important}.film #panel{display:none}</style></head>
+<body data-mode="load"><div id="load">Building the circuit</div><canvas id="c"></canvas><div id="hud"><canvas id="h"></canvas></div>
+<div id="panel" role="dialog" aria-label="Menu"><h1>Two Street Circuits</h1><p>Eight cars, three laps. You start last.</p><div class="tr"><button type="button" id="t0"><b>Port Selene</b>Harbour city, day</button><button type="button" id="t1"><b>Kembara Bay</b>Tropical city, night</button></div>
+<dl><dt>W or Up</dt><dd>accelerate</dd><dt>S or Down</dt><dd>brake</dd><dt>A D or Left Right</dt><dd>steer</dd><dt>Space</dt><dd>open the rear flap on a straight</dd><dt>Shift</dt><dd>use the battery</dd><dt>C</dt><dd>camera: cockpit, nose, chase, trackside</dd><dt>G, then Q E</dt><dd>manual gears, then down and up</dd><dt>R</dt><dd>put the car back on the track, with repairs</dd><dt>L</dt><dd>high or low picture quality</dd><dt>M or Esc</dt><dd>open or close this menu</dd><dt>Gamepad</dt><dd>left stick, triggers, A flap, B battery, X down, Y up, View camera, Menu pause</dd></dl><button id="go" type="button">Start race</button><button id="again" type="button">Restart</button>
+<small>Map data © OpenStreetMap contributors, ODbL (openstreetmap.org/copyright). Elevation: Terrain Tiles, Mapzen, on AWS Open Data. All teams, drivers, sponsors and circuit names are invented.</small></div>
+<script>/*BUNDLE*/</script></body></html>

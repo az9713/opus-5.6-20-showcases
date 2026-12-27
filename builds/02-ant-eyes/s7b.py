@@ -1,0 +1,13 @@
+"""51-55 s: the ant stands beside the glowing piece. The camera goes to the compound eye."""
+from kit import *; import a_ant,a_nest as ne,a_stones as st,a_bear as be,a_plants as pl
+def build():
+    f=frames('7b'); n=len(f); f0=f[0]; t=(f-f0)/30.; haze((.008,.006,.012),(0,0,0),(0,1,0),.010,4.,0.); world((.016,.018,.034),strength=1.); rs=np.random.RandomState(3)
+    _,fl=ne.tunnel('nest',lambda y:(0*y,6.5+0*y),12.,-26,26,st.soil_mat(.8,wet=.4),180,200,.6,8,stones=1500,ssz=(.2,1.6),rock=st.rock_mat('soilrock',soil=1.,wet=.3)); z0=float(fl(np.array(0.),np.array(0.))); S=lambda p:(np.c_[p[:,:2],0*p[:,0]+z0],np.tile((0,0,1.),(len(p),1)))
+    a=a_ant.Ant('hero',np.zeros((n,3)),S,f0,H=(1,0,0),head=(6-6*sm(t,0,2.),-24+2*np.sin(t*1.5)*(1-sm(t,1,2.5))),mand=.22+.18*np.sin(t*2.2)*(1-sm(t,1.4,2.4)),feel=.6*(1-.75*sm(t,1.2,2.6)),seed=2,still=True,hero_eye=True,hb=2.2,sdir=(.75,.62,.75),fdir=(.9,.1,-.55))
+    hp=a.hp.mean(0); be.chunk(1,be.gummy('glow',.2,.15),1.35,loc=(5.4,1.0,float(fl(np.array(5.4),np.array(1.)))+1.25),rot=(.3,.5,.2)); point('red',(5.1,2.6,3.4),150,.5,(1,.04,.018)); point('red2',(6.,-1.4,2.6),130,.5,(1,.04,.018))
+    for i,(x,y,s) in enumerate(((7.8,-2.2,1.4),(8.6,1.6,1.5),(6.6,-4.4,1.5),(3.2,-5.4,1.5),(10.4,-.6,1.6),(-1.5,-7.,1.6))): ne.grub(f'g{i}',(x,y,float(fl(np.array(x),np.array(y)))+.85*s),(1.45,.2*np.cos(i*3),i*2.1),s,f,f0,i)
+    for i,(x,y,z,s) in enumerate(((1,-9.4,3.4,2.),(5.5,-9.,3.2,2.),(-4,-9.,3.,2.1),(3,-10,7,1.9),(9.8,-6.5,3.1,2.))): ne.cocoon('co',(x,y,z),(rs.uniform(.6,2.2),rs.uniform(-.6,.6),i),s)
+    for i in range(5): q=np.linspace(0,1,44)[:,None]; ne.root(f'r{i}',np.array((-6+i*4.,-8.-i%2,14.))+np.array((.5,.3,-9.))*q+np.c_[np.sin(q*5+i),np.cos(q*4+i),0*q]*.6*q,np.linspace(.26,.06,44),i,650,(1.,2.8))
+    area('blue',(-3.5,-3.5,11),(1.8,0,3),(4,3),900,(.45,.60,1.)); area('win',(2.2,9.5,8.8),tuple(hp),(1.1,1.7),230,(.72,.82,1.)); area('soft',(8,7,4),tuple(hp),(2.,2.),70,(1,.35,.22))
+    eye=a.hp+np.einsum('nij,j->ni',a.Rh,np.array((.10,1.36,.42))); k=np.ones(15)/15; eye=np.stack([np.convolve(np.pad(eye[:,i],7,'edge'),k,'valid') for i in range(3)],1); nrm=nz(np.einsum('nij,j->ni',a.Rh,np.array((.10,1.,.08)))).mean(0); e=sm(t,-.7,3.75); d=np.exp(np.log(9.2)*(1-e)+np.log(1.18)*e); side=np.array((.50,0,.10))*(1-e)[:,None]*.8+np.array((.16,0,.05)); cp=eye+nz(nrm+side)*d[:,None]+wob(f,2,1.,1.)*(.012*d)[:,None]; tg=eye+np.array((.75,0,-.55))*((1-e)**1.3)[:,None]; fo=eye*1.; camera(cp,tg,50,np.linalg.norm(cp-eye,axis=1)-.0,.16*(d/9.2)**.75+.012,f0,roll=.10*(1-e))
+    pl.dust('air',(-6,1,0),(9,9,9),260,3,(.006,.022),glow=.10,col=(.8,.5,.55))

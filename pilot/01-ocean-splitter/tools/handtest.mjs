@@ -1,0 +1,2 @@
+import e from 'esbuild'; import fs from 'fs';
+const o=await e.build({stdin:{contents:"import {buildHandGeometry} from './src/hands.js'; let t=Date.now(); const g=buildHandGeometry(); console.log('verts',g.attributes.position.count,'tris',g.index.count/3,Date.now()-t,'ms'); let bad=0; for(const k in g.attributes) for(const x of g.attributes[k].array) if(!isFinite(x)) bad++; console.log('nan',bad)",resolveDir:process.cwd()},bundle:true,write:false,format:'iife',platform:'node'}); eval(o.outputFiles[0].text);

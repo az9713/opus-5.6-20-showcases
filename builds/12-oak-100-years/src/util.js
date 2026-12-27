@@ -1,0 +1,6 @@
+export function rng(seed) { let s = seed | 0; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const h3 = (x, y, z) => { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 2147483647 ^ 1274126177) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
+export function vnoise(x, y, z) { const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), s = t => t * t * (3 - 2 * t), u = s(x - i), v = s(y - j), w = s(z - k), L = (a, b, t) => a + (b - a) * t; return L(L(L(h3(i, j, k), h3(i + 1, j, k), u), L(h3(i, j + 1, k), h3(i + 1, j + 1, k), u), v), L(L(h3(i, j, k + 1), h3(i + 1, j, k + 1), u), L(h3(i, j + 1, k + 1), h3(i + 1, j + 1, k + 1), u), v), w); }
+const sm = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+// the same function as hills() in glsl.js
+export function hills(x, z) { const r = Math.hypot(x, z), a = Math.atan2(x, -z); return (.42 * Math.sin(x * .045 + 1.3) * Math.sin(z * .05 + .4) + .16 * Math.sin(x * .11 + z * .07) - .19) * sm(3, 25, r) - 1.1 * (1 - Math.exp(-r * r / 900)) + sm(85, 270, r) * (17 + 9 * Math.sin(a * 3 + .6) + 5 * Math.sin(a * 7 + 2.) + 2.5 * Math.sin(a * 17)); }

@@ -1,0 +1,15 @@
+== ?test=1
+ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)
+given | stand {"fps":89.6,"p95ms":14.3,"max":21.4,"scale":1.25,"calls":173,"tris":1798149,"active":0,"parts":0}
+given | walk {"fps":85.6,"p95ms":15,"max":181.5,"scale":1.25,"calls":156,"tris":1645115,"active":13,"parts":129}
+given | fight {"fps":81.3,"p95ms":16.7,"max":20.4,"scale":1.25,"calls":86,"tris":1006629,"active":378,"parts":246}
+== ?test=1&scale=1
+ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)
+given | stand {"fps":128.9,"p95ms":10.7,"max":18.1,"scale":1,"calls":173,"tris":1796041,"active":0,"parts":0}
+given | walk {"fps":122.2,"p95ms":11.5,"max":173.6,"scale":1,"calls":156,"tris":1643007,"active":13,"parts":129}
+given | fight {"fps":118.9,"p95ms":12.2,"max":23.6,"scale":1,"calls":86,"tris":1017397,"active":378,"parts":249}
+== ?test=1&q=low
+ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)
+given | stand {"fps":144,"p95ms":9.1,"max":11.1,"scale":0.66,"calls":173,"tris":1798149,"active":0,"parts":0}
+given | walk {"fps":141.1,"p95ms":9.8,"max":184.7,"scale":0.66,"calls":156,"tris":1646239,"active":21,"parts":180}
+given | fight {"fps":143.8,"p95ms":10,"max":15,"scale":0.66,"calls":86,"tris":994403,"active":385,"parts":323}

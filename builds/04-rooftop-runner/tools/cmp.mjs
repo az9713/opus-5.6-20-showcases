@@ -1,0 +1,3 @@
+// node tools/cmp.mjs ROUND : reference above, build below, from pictures that exist
+import path from 'path'; import { execFileSync } from 'child_process'; import { root } from './lib.mjs'; const d = path.join(root, 'shots', process.argv[2]), S = [...'abcd'];
+execFileSync('ffmpeg', ['-y', '-v', 'error', ...S.flatMap(s => ['-i', path.join(root, '../../shots', `04-${s}.jpg`), '-i', path.join(d, s + '.png')]), '-filter_complex', S.map((_, i) => `[${i * 2}]scale=960:540[r${i}];[${i * 2 + 1}]scale=960:540[m${i}];[r${i}][m${i}]vstack[v${i}]`).join(';') + ';[v0][v1][v2][v3]xstack=inputs=4:layout=0_0|960_0|0_1080|960_1080', '-q:v', '3', path.join(d, 'cmp.jpg')]);

@@ -1,0 +1,8 @@
+node_modules/
+frames/
+cache/
+dl/
+__pycache__/
+.godot/
+*.log
+.start

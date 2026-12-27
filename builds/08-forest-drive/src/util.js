@@ -1,0 +1,35 @@
+import * as T from 'three'; import { clamp } from './num.js'; export * from './num.js';
+export const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
+export const hex = h => { const n = parseInt(h.slice(1), 16), l = v => (v / 255) ** 2.2; return [l(n >> 16), l(n >> 8 & 255), l(n & 255)]; };
+// Collects triangles. Each vertex: position, normal, uv, st (4 numbers), col (3 numbers). F: a frame { o, x, y, z } that places parts.
+export class Geo {
+  constructor() { this.p = []; this.n = []; this.u = []; this.s = []; this.c = []; this.i = []; this.f = null; }
+  get nv() { return this.p.length / 3; }
+  vert(p, n, u, v, s, c) { const f = this.f; if (f) { this.p.push(f.o[0] + f.x[0] * p[0] + f.y[0] * p[1] + f.z[0] * p[2], f.o[1] + f.x[1] * p[0] + f.y[1] * p[1] + f.z[1] * p[2], f.o[2] + f.x[2] * p[0] + f.y[2] * p[1] + f.z[2] * p[2]); this.n.push(f.x[0] * n[0] + f.y[0] * n[1] + f.z[0] * n[2], f.x[1] * n[0] + f.y[1] * n[1] + f.z[1] * n[2], f.x[2] * n[0] + f.y[2] * n[1] + f.z[2] * n[2]); } else { this.p.push(p[0], p[1], p[2]); this.n.push(n[0], n[1], n[2]); } this.u.push(u, v); this.s.push(s[0], s[1], s[2], s[3]); this.c.push(c[0], c[1], c[2]); }
+  tri(a, b, c) { this.i.push(a, b, c); }
+  // four corners, counter-clockwise from the visible side
+  quad(a, b, c, d, s, col, U = [0, 0, 1, 0, 1, 1, 0, 1], n) { if (!n) { const x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2], X = d[0] - a[0], Y = d[1] - a[1], Z = d[2] - a[2]; n = [y * Z - z * Y, z * X - x * Z, x * Y - y * X]; const l = Math.hypot(...n) || 1; n = [n[0] / l, n[1] / l, n[2] / l]; } const k = this.nv; this.vert(a, n, U[0], U[1], s, col); this.vert(b, n, U[2], U[3], s, col); this.vert(c, n, U[4], U[5], s, col); this.vert(d, n, U[6], U[7], s, col); this.i.push(k, k + 1, k + 2, k, k + 2, k + 3); }
+  box(x0, x1, y0, y1, z0, z1, s, c, f = 'xXyYzZ') {
+    const w = x1 - x0, h = y1 - y0, d = z1 - z0;
+    if (f.includes('X')) this.quad([x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], s, c, [0, 0, d, 0, d, h, 0, h], [1, 0, 0]); if (f.includes('x')) this.quad([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], s, c, [0, 0, d, 0, d, h, 0, h], [-1, 0, 0]);
+    if (f.includes('Z')) this.quad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], s, c, [0, 0, w, 0, w, h, 0, h], [0, 0, 1]); if (f.includes('z')) this.quad([x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], s, c, [0, 0, w, 0, w, h, 0, h], [0, 0, -1]);
+    if (f.includes('Y')) this.quad([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], s, c, [0, 0, w, 0, w, d, 0, d], [0, 1, 0]); if (f.includes('y')) this.quad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], s, c, [0, 0, w, 0, w, d, 0, d], [0, -1, 0]);
+  }
+  // surface R[i][j] = [x, y, z]; smooth normals; close: closed around j; the normal side is set by volume, or by flip
+  loft(R, s, c, { cap = true, close = true, flip = null, col = null, st = null } = {}) {
+    const I = R.length, J = R[0].length, J1 = close ? J : J - 1; let neg = flip;
+    if (flip === null) { let vol = 0; for (let i = 0; i < I - 1; i++) { const m = [0, 0, 0]; for (const q of R[i]) for (let k = 0; k < 3; k++) m[k] += q[k] / J; for (let j = 0; j < J1; j++) { const p = R[i][j], q = R[i][(j + 1) % J], w = R[i + 1][j], ax = q[0] - p[0], ay = q[1] - p[1], az = q[2] - p[2], bx = w[0] - p[0], by = w[1] - p[1], bz = w[2] - p[2]; vol += (ay * bz - az * by) * (p[0] - m[0]) + (az * bx - ax * bz) * (p[1] - m[1]) + (ax * by - ay * bx) * (p[2] - m[2]); } } neg = vol < 0; }
+    const sg = neg ? -1 : 1, b = this.nv, W = J1 + 1, at = (i, j) => R[clamp(i, 0, I - 1)][close ? (j + J) % J : clamp(j, 0, J - 1)];
+    for (let i = 0; i < I; i++) for (let j = 0; j < W; j++) { const q = at(i, j), l = at(i, j - 1), r = at(i, j + 1), u = at(i - 1, j), w = at(i + 1, j), ax = r[0] - l[0], ay = r[1] - l[1], az = r[2] - l[2], bx = w[0] - u[0], by = w[1] - u[1], bz = w[2] - u[2]; let nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx; const h = sg / (Math.hypot(nx, ny, nz) || 1); this.vert(q, [nx * h, ny * h, nz * h], i / (I - 1), j / J1, st ? st(i, j) : s, col ? col(i, j) : c); }
+    for (let i = 0; i < I - 1; i++) for (let j = 0; j < J1; j++) { const q = b + i * W + j; neg ? this.i.push(q, q + W, q + 1, q + 1, q + W, q + W + 1) : this.i.push(q, q + 1, q + W, q + 1, q + W + 1, q + W); }
+    if (cap && close) for (const e of [0, I - 1]) { const m = [0, 0, 0], w = [0, 0, 0]; for (const q of R[e]) for (let k = 0; k < 3; k++) m[k] += q[k] / J; for (const q of R[e ? I - 2 : 1]) for (let k = 0; k < 3; k++) w[k] += q[k] / J; const n = [m[0] - w[0], m[1] - w[1], m[2] - w[2]], l = Math.hypot(...n) || 1; n[0] /= l; n[1] /= l; n[2] /= l; const o = this.nv; for (const q of [m, ...R[e]]) this.vert(q, n, .5, .5, st ? st(e, 0) : s, col ? col(e, 0) : c); for (let j = 0; j < J; j++) (e > 0) !== neg ? this.i.push(o, o + 1 + (j + 1) % J, o + 1 + j) && 0 : this.i.push(o, o + 1 + j, o + 1 + (j + 1) % J); }
+  }
+  // round or oval bar through points; r: number, list, or [radius1, radius2]
+  tube(P, r, s, c, J = 8, o = {}) { const R = []; let u = V(0, 1, 0), d = V(), a = V(), b = V(); P.forEach((p, i) => { const q = P[Math.max(i - 1, 0)], w = P[Math.min(i + 1, P.length - 1)]; d.set(w[0] - q[0], w[1] - q[1], w[2] - q[2]).normalize(); if (!i && Math.abs(d.y) > .9) u.set(1, 0, 0); a.crossVectors(d, u).normalize(); b.crossVectors(a, d).normalize(); u.copy(b); const e = typeof r === "function" ? r(i / (P.length - 1)) : Array.isArray(r) && r.length > 2 ? r[i] : r, ra = e.length ? e[0] : e, rb = e.length ? e[1] : e, l = []; for (let j = 0; j < J; j++) { const h = j / J * 6.28319, x = Math.cos(h) * ra, y = Math.sin(h) * rb; l.push([p[0] + a.x * x + b.x * y, p[1] + a.y * x + b.y * y, p[2] + a.z * x + b.z * y]); } R.push(l); }); this.loft(R, s, c, o); }
+  cyl(x, y0, y1, z, r0, r1, s, c, J = 10, o = {}) { const g = (y, r) => Array.from({ length: J }, (_, j) => [x + Math.cos(j / J * 6.28319) * r, y, z + Math.sin(j / J * 6.28319) * r]); this.loft([g(y0, r0), g(y1, r1)], s, c, o); }
+  ball(x, y, z, r, s, c, I = 8, J = 12, k = [1, 1, 1]) { this.loft(Array.from({ length: I + 1 }, (_, i) => { const a = clamp(i / I, .002, .998) * Math.PI; return Array.from({ length: J }, (_, j) => { const h = j / J * 6.28319; return [x + Math.sin(a) * Math.cos(h) * r * k[0], y - Math.cos(a) * r * k[1], z + Math.sin(a) * Math.sin(h) * r * k[2]]; }); }), s, c, { cap: false }); }
+  build() { const g = new T.BufferGeometry(), f = (n, a, k) => g.setAttribute(n, new T.Float32BufferAttribute(a, k)); f('position', this.p, 3); f('normal', this.n, 3); f('uv', this.u, 2); f('st', this.s, 4); f('col', this.c, 3); g.setIndex(this.nv > 65535 ? new T.Uint32BufferAttribute(this.i, 1) : new T.Uint16BufferAttribute(this.i, 1)); g.computeBoundingSphere(); this.p = this.n = this.u = this.s = this.c = this.i = null; return g; }
+}
+export const frame = (x, y, z, yaw, sc = 1) => { const c = Math.cos(yaw) * sc, s = Math.sin(yaw) * sc; return { o: [x, y, z], x: [c, 0, s], y: [0, sc, 0], z: [-s, 0, c] }; };
+export const triGeo = new T.BufferGeometry(); triGeo.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
+

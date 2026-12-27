@@ -1,0 +1,1 @@
+import { makeBoss, makeKnight } from '../src/actors.js'; for (const f of [makeBoss, makeKnight]) { const t = Date.now(), o = f(); console.log(f.name, Date.now() - t, 'ms tris', o.g.i.length / 3, 'verts', o.g.nv, 'strips', o.st.count, 'bones', o.rig.b.length, 'nan', o.g.p.some(x => !isFinite(x)), o.g.n.filter(x => !isFinite(x)).length); }

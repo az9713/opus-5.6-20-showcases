@@ -1,0 +1,15 @@
+config_version=5
+[application]
+config/name="A Walk Through Art History"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.08, 0.067, 0.05, 1)
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/mode=0
+window/vsync/vsync_mode=3
+[rendering]
+renderer/rendering_method="forward_plus"
+rendering_device/driver.windows="vulkan"

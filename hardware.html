@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Hardware, time and memory of each build</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--soft:#cbd5e1;--mut:#94a3b8;--a:#fb923c;--b:#2dd4bf;--line:#334155}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:40px 24px 72px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-size:24px;margin:48px 0 8px}
+p,li{max-width:78ch}p{margin:0 0 12px;color:var(--soft)}li{margin:4px 0;color:var(--soft)}
+a{color:var(--b)}a:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.tab{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--card);color:var(--mut);font-weight:600}tr:last-child td{border-bottom:0}
+.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+<p><a href="gallery.html">Showcase gallery</a> · <a href="playbook.html">Playbook for your own project</a></p>
+<h1>Hardware, time and memory of each build</h1>
+<p>One laptop made all 20 showcases. No build used Colab, Runpod or a different cloud computer for graphics or rendering. Status: 26 December 2026, 18:50. All 20 builds are finished.</p>
+
+<h2>1. Hardware</h2>
+<div class="tab"><table>
+<tr><th>Part</th><th>Value</th></tr>
+<tr><td class=n>Computer</td><td>Laptop, Windows 11 Home</td></tr>
+<tr><td class=n>Processor</td><td>Intel Core i5-12450H, 8 cores, 12 threads</td></tr>
+<tr><td class=n>RAM</td><td>32 GB (one module, 3200 MT/s), 31.7 GB usable</td></tr>
+<tr><td class=n>Main GPU</td><td>NVIDIA GeForce RTX 3050 Laptop, 4,096 MiB of memory. All 20 builds use it.</td></tr>
+<tr><td class=n>Second GPU</td><td>Intel UHD Graphics, in the processor. Only 16 used it, for a second speed test.</td></tr>
+<tr><td class=n>Disk</td><td>1 TB NVMe SSD</td></tr>
+</table></div>
+
+<p>The programs on the GPU were:</p>
+<ul>
+<li><b>Hidden Chrome (WebGL):</b> 01, 04, 05, 06, 08, 09, 10, 11, 12, 13, 16, 17, 18, 19, 20, and the unused first version of 15.</li>
+<li><b>Blender 5.3 (Cycles with OptiX):</b> 02, 03, 07, 14.</li>
+<li><b>Godot 4.7.2 (Vulkan):</b> 15.</li>
+</ul>
+
+<h2>2. Cloud services</h2>
+<div class="tab"><table>
+<tr><th>Service</th><th>Use</th></tr>
+<tr><td class=n>Google Colab</td><td>No GPU and no notebook cell was used. On 25 December the connection was opened one time as a test. Nothing ran there.</td></tr>
+<tr><td class=n>Runpod</td><td>Not used. No GPU was rented and no Runpod tool was called.</td></tr>
+<tr><td class=n>Other paid services</td><td>Not used (fal, ElevenLabs, Higgsfield).</td></tr>
+<tr><td class=n>Claude</td><td>The Claude model runs on the servers of Anthropic. It wrote the code. It did not render pictures.</td></tr>
+</table></div>
+
+
+<h2>3. Time of each build</h2>
+<p>The time is clock time, from the start of the build to its last work. It includes waits. The times come from the session logs. For 18 they come from the file times.</p>
+<div class="tab"><table>
+<tr><th>No.</th><th>Showcase</th><th>Start and end</th><th>Clock time</th><th>Notes</th><th>Other builds in the same period</th></tr>
+<tr><td class=n>01</td><td>Ocean splitter</td><td>25 Dec, 18:30 to 19:31</td><td>1 h 1 min</td><td></td><td>none</td></tr>
+<tr><td class=n>18</td><td>Fjord jet</td><td>25 Dec, 20:51 to 21:46</td><td>55 min</td><td>The pause menu is included.</td><td>none</td></tr>
+<tr><td class=n>19</td><td>Evolution walk (film)</td><td>25 Dec, 22:00 to 23:14</td><td>1 h 14 min</td><td>Final render 17 min.</td><td>16, 09, 17</td></tr>
+<tr><td class=n>16</td><td>Thread website</td><td>25 Dec, 22:54 to 26 Dec, 02:15</td><td>3 h 21 min</td><td>About 130 min of this was a pause without work.</td><td>19, 09, 17, 06, 12</td></tr>
+<tr><td class=n>09</td><td>Pixel fighters</td><td>25 Dec, 22:54 to 23:43</td><td>49 min</td><td></td><td>19, 16, 17</td></tr>
+<tr><td class=n>17</td><td>Pirate ship (ship and film)</td><td>25 Dec, 23:11 to 26 Dec, 00:29</td><td>1 h 18 min</td><td>Film render 17 min.</td><td>19, 16, 09</td></tr>
+<tr><td class=n>06</td><td>Black hole flight</td><td>26 Dec, 01:36 to 03:20</td><td>1 h 44 min</td><td></td><td>16, 12, 15, 20, 05, 10</td></tr>
+<tr><td class=n>12</td><td>Oak, 100 years (film)</td><td>26 Dec, 01:36 to 03:04</td><td>1 h 28 min</td><td>Final render 26 min.</td><td>16, 06, 15, 20, 05</td></tr>
+<tr><td class=n>15</td><td>Art history walk</td><td>26 Dec, 02:15 to 02:55 and 05:43 to 09:45</td><td>40 min + 4 h 2 min</td><td>The first part was a three.js version that is not used. The second part is the Godot version. It includes about 1.1 h of waiting for the GPU. For 72 min the PC was probably in sleep mode. Film render about 5 min.</td><td>06, 12, 20 (first part); 14, 13, 04, 08, 03, 07 (second part)</td></tr>
+<tr><td class=n>20</td><td>Pelican film</td><td>26 Dec, 02:17 to 03:29</td><td>1 h 12 min</td><td>Final render 17 min.</td><td>06, 12, 15, 05, 10</td></tr>
+<tr><td class=n>05</td><td>House drawings (drawings and film)</td><td>26 Dec, 02:57 to 04:46</td><td>1 h 49 min</td><td>Final render 10 min. An earlier full render of 11 min was replaced.</td><td>06, 12, 20, 10, 14, 13</td></tr>
+<tr><td class=n>10</td><td>Giant city</td><td>26 Dec, 03:05 to 04:13</td><td>1 h 8 min</td><td></td><td>06, 20, 05, 14</td></tr>
+<tr><td class=n>14</td><td>One marble (Blender film)</td><td>26 Dec, 03:30 to 08:26</td><td>4 h 57 min</td><td>Final render 2.64 h of GPU time, in 5 blocks.</td><td>05, 10, 13, 04, 15, 08</td></tr>
+<tr><td class=n>13</td><td>Street circuits</td><td>26 Dec, 04:13 to 06:36</td><td>2 h 23 min</td><td>About 80 min of work. The rest was waiting for the GPU.</td><td>05, 14, 04, 15</td></tr>
+<tr><td class=n>04</td><td>Rooftop runner</td><td>26 Dec, 04:47 to 05:53</td><td>1 h 6 min</td><td>About 16 min was waiting for the GPU.</td><td>14, 13, 15</td></tr>
+<tr><td class=n>08</td><td>Forest drive</td><td>26 Dec, 06:48 to 08:19</td><td>1 h 31 min</td><td>About 35 min was waiting for the GPU.</td><td>14, 15</td></tr>
+<tr><td class=n>07</td><td>Chocolate cake (Blender film)</td><td>26 Dec, 09:40 to 14:54</td><td>5 h 14 min</td><td>Final render 1.56 h of GPU time, in 3 blocks. With the waits, the render took 3 h 21 min.</td><td>03, 02, 11, 15</td></tr>
+<tr><td class=n>03</td><td>Giant objects (Blender film)</td><td>26 Dec, 09:40 to 16:42</td><td>7 h 2 min</td><td>Final render 1.88 h of GPU time, in 3 blocks. It waited 2 h 12 min for the GPU.</td><td>07, 02, 11, 15</td></tr>
+<tr><td class=n>02</td><td>Ant eyes (Blender film)</td><td>26 Dec, 09:46 to 17:47</td><td>8 h 1 min</td><td>Final render 1.92 h of GPU time, in 4 blocks. Waits for the GPU: about 3.9 h.</td><td>03, 07, 11, 15</td></tr>
+<tr><td class=n>11</td><td>Game terms (three.js film)</td><td>26 Dec, 13:45 to 18:48</td><td>5 h 2 min</td><td>Final render 42 min of GPU time, in 2 blocks.</td><td>03, 07, 02</td></tr>
+</table></div>
+
+
+<h2>4. How the builds shared the laptop</h2>
+<ul>
+<li><b>Number of builds:</b> 01 and 18 ran alone. From 25 December, 22:54, one to four builds were in work at the same time. Most of the time there were two or three.</li>
+<li><b>Lock:</b> a folder on the disk, <code>builds/.gpu-lock</code>, shows which build has the GPU. A build must take it before a speed test or a render longer than 2 minutes. The other builds wait.</li>
+<li><b>Blocks:</b> the Blender films render in blocks of about 38 minutes. Then the GPU is free for about 2 minutes, so a different build can take it.</li>
+<li><b>Without the lock:</b> short test pictures did not need the lock. So two or more builds could use the GPU at the same time for a short period.</li>
+<li><b>Known faults:</b> a time test of 05 and a 4-minute draft of 20 did not follow the lock rule. A time value of 05 or 06 can be wrong for this reason.</li>
+</ul>
+
+<h2>5. Memory</h2>
+<p><b>RAM</b> and <b>GPU memory</b> are the values of one showcase alone. I measured the finished pages again on 26 December, after 13:59: hidden Chrome or Godot, 1920x1080, about 20 to 45 seconds each. The render of 03 ran at the same time. I measured 11 at 18:55. Longer play can use more. <b>Whole GPU</b> is the highest reading in the build log. It includes Windows, other programs and other builds, so it is not the use of one build.</p>
+<div class="tab"><table>
+<tr><th>No.</th><th>Showcase</th><th>RAM (MB)</th><th>GPU memory (MB)</th><th>Whole GPU, highest reading (MiB of 4,096)</th></tr>
+<tr><td class=n>01</td><td>Ocean splitter</td><td>1,244</td><td>531</td><td>745</td></tr>
+<tr><td class=n>02</td><td>Ant eyes</td><td>not measured</td><td>637 (Blender log); 1,121 (Windows counter)</td><td>3,874</td></tr>
+<tr><td class=n>03</td><td>Giant objects</td><td>4,401 highest</td><td>1,381 (Windows counter)</td><td>3,392</td></tr>
+<tr><td class=n>04</td><td>Rooftop runner</td><td>1,434</td><td>581</td><td>2,123</td></tr>
+<tr><td class=n>05</td><td>House drawings</td><td>746</td><td>394</td><td>no reading</td></tr>
+<tr><td class=n>06</td><td>Black hole flight</td><td>1,575</td><td>723 + 324 shared</td><td>2,143</td></tr>
+<tr><td class=n>07</td><td>Chocolate cake</td><td>not measured alone</td><td>not measured alone</td><td>3,447</td></tr>
+<tr><td class=n>08</td><td>Forest drive</td><td>1,452</td><td>806</td><td>1,561</td></tr>
+<tr><td class=n>09</td><td>Pixel fighters</td><td>493</td><td>103</td><td>1,700</td></tr>
+<tr><td class=n>10</td><td>Giant city</td><td>1,603</td><td>635</td><td>no reading</td></tr>
+<tr><td class=n>11</td><td>Game terms</td><td>1,533</td><td>629 + 246 shared</td><td>2,166</td></tr>
+<tr><td class=n>12</td><td>Oak, 100 years</td><td>1,103</td><td>248</td><td>2,068</td></tr>
+<tr><td class=n>13</td><td>Street circuits</td><td>1,759</td><td>752</td><td>2,164</td></tr>
+<tr><td class=n>14</td><td>One marble</td><td>not measured alone</td><td>487 to 696 (Blender log)</td><td>2,417</td></tr>
+<tr><td class=n>15</td><td>Art history walk</td><td>1,670</td><td>938 + 333 shared</td><td>2,504</td></tr>
+<tr><td class=n>16</td><td>Thread website</td><td>637</td><td>263</td><td>no reading</td></tr>
+<tr><td class=n>17</td><td>Pirate ship</td><td>981</td><td>449</td><td>no reading</td></tr>
+<tr><td class=n>18</td><td>Fjord jet</td><td>1,183</td><td>526</td><td>747</td></tr>
+<tr><td class=n>19</td><td>Evolution walk</td><td>952</td><td>183</td><td>no reading</td></tr>
+<tr><td class=n>20</td><td>Pelican film</td><td>605</td><td>280</td><td>2,516</td></tr>
+</table></div>
+
+<ul>
+<li><b>Finished pages and the Godot walk:</b> 493 to 1,759 MB of RAM and 103 to 938 MB of GPU memory. "Shared" is RAM that the GPU uses. The table shows it only when it is 200 MB or more.</li>
+<li><b>Blender log values:</b> Blender counts only the scene data. The real use is higher. For 03, Windows shows 1,381 MB for the Blender process.</li>
+<li><b>Highest reading:</b> 3,874 MiB of 4,096 MiB, in the time test of 02. Different programs had a part of that memory.</li>
+<li><b>Not recorded:</b> the highest memory use of each build during the full build time. No build kept a continuous record, so this page cannot give that value.</li>
+</ul>
+
+<h2 id="order">6. Build order: how and why</h2>
+<p>Claude chose the order, except for the first build and the engine of 15. The owner gave no fixed order. On 25 December at 22:55, the order of the remaining showcases was written in <code>HANDOFF.md</code>: 16, 09, 17, 06, 12, 15, 20, 05, 14, 10, 13, 04, 08, 03, 07, 02, 11.</p>
+<div class="tab"><table>
+<tr><th>No.</th><th>Reason that is in the session records</th></tr>
+<tr><td class=n>01</td><td>Claude recommended it as the test build, and the owner selected it. It gave the first measured cost: 60 minutes and $13.10 of API value.</td></tr>
+<tr><td class=n>18</td><td>Its original creator reported a low time and cost: 23 minutes and $4.44.</td></tr>
+<tr><td class=n>19</td><td>It uses dark figures in mist. Thus it needs fewer realistic surfaces, which were the weak point of 01 and 18. The owner started it.</td></tr>
+<tr><td class=n>16</td><td>It had the lowest cost estimate of all, $3 to $10.</td></tr>
+<tr><td class=n>17</td><td>Low cost: its creator reported 42 minutes. It can also use parts of the water and spray code of 01 and 18.</td></tr>
+<tr><td class=n>12, 10</td><td>The prompt page of 25 December recommends them, together with 19, as builds with a medium cost.</td></tr>
+<tr><td class=n>15 (second part)</td><td>It stopped on 26 December at 02:55, because its prompt orders a real game engine. It started again at 05:43, after the owner approved Godot on a hidden desktop.</td></tr>
+<tr><td class=n>14, 03, 07, 02</td><td>Claude recommended that the Blender films come later, because their render time on this laptop was not known. 14 came first and gave the scripts and the render times for the other three.</td></tr>
+<tr><td class=n>11</td><td>It was the last in the list. It started at 13:45, before the three Blender films were complete, because they mostly rendered or waited.</td></tr>
+</table></div>
+
+<p>For 09, 06, 20, 05, 13, 04 and 08, the records contain the position but no written reason. The start time of each one came from a simple rule: when one build finished, the next one in the list started.</p>
+</main>
+</body>
+</html>

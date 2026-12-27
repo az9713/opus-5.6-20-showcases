@@ -1,0 +1,12 @@
+// Key poses -> pose at a time. A key names only the channels that change; the last key returns to the stance.
+import { CH, NC, lerp } from './rig.js';
+const EZ = { o: t => 1 - (1 - t) * (1 - t), O: t => 1 - Math.pow(1 - t, 4), i: t => t * t, I: t => t * t * t, l: t => t, s: t => t < 1 ? 0 : 1, m: t => t * t * (3 - 2 * t) };
+const put = (v, k) => { for (const n in k) if (CH[n]) { const [o, l] = CH[n]; if (l === 1) v[o] = k[n]; else for (let i = 0; i < l; i++) v[o + i] = k[n][i]; } return v; };
+export const pose = (base, k) => put(Float32Array.from(base), k), zero = () => put(new Float32Array(NC), { ch: 28, r: [0, -20, 2], l: [0, -20, -2] });
+// arc: [plane, from deg, to deg, radius, side0, side1]. plane h: 0 front, 90 right, 180 back (side = height). plane v: 0 front, 90 up (side = z)
+const arc = (a, u) => { const g = lerp(a[1], a[2], u) * Math.PI / 180, c = Math.cos(g), s = Math.sin(g), q = lerp(a[4], a[5], u), R = a[3] * (1 + .24 * Math.sin(u * Math.PI)); return a[0] === 'h' ? [[c * R, q, s * R], [c, (a[6] || 0) + q / 60, s]] : [[c * R, s * R, q], [c, s, q / 40]]; };
+export function compile(stance, keys) { let prev = Float32Array.from(stance), pt = 0; const out = []; for (const k of keys) { let v; if (k.S) { v = Float32Array.from(stance); for (const c of ['sp', 'fl', 'ro']) { const o = CH[c][0]; v[o] = stance[o] + Math.round((prev[o] - stance[o]) / 360) * 360; } put(v, k); } else v = put(Float32Array.from(prev), k);
+  if (k.R || k.L) { const n = 7; let last; for (let i = 0; i <= n; i++) { const u = i / n, q = new Float32Array(NC); for (let j = 0; j < NC; j++) q[j] = lerp(prev[j], v[j], u); if (k.R) { const [r, wr] = arc(k.R, u); put(q, { r, wr }); } if (k.L) { const [l, wl] = arc(k.L, u); put(q, { l, wl }); } out.push({ t: i ? lerp(pt, k.t, u) : pt + 1e-4, e: EZ.l, v: q }); last = q; } v = last; }
+  else out.push({ t: k.t, e: EZ[k.e || 'o'], v }); prev = v; pt = k.t; } return out; }
+export function sample(K, t, out) { let i = 0; while (i < K.length - 1 && t >= K[i + 1].t) i++; const a = K[i], b = K[Math.min(i + 1, K.length - 1)]; if (a === b || t <= a.t) { out.set(a.v); return out; } const u = b.e(Math.min(1, (t - a.t) / (b.t - a.t))); for (let j = 0; j < NC; j++) out[j] = lerp(a.v[j], b.v[j], u); return out; }
+export function mix(a, b, u, out) { for (let j = 0; j < NC; j++) { let d = b[j] - a[j]; if (j >= 3 && j <= 5) d = ((d + 180) % 360 + 360) % 360 - 180; out[j] = b[j] - d * (1 - u); } return out; }

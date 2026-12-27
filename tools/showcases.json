@@ -1,0 +1,162 @@
+{
+ "01": {
+  "folder": "pilot/01-ocean-splitter",
+  "open": "index.html",
+  "title": "Ocean splitter",
+  "objective": "Test if one prompt can make a playable sea that opens and closes. The water must react to two hands, and the sea must contain a whale, a tornado and a ship.",
+  "time": "1 h 1 min",
+  "usd": "$13.23"
+ },
+ "02": {
+  "folder": "builds/02-ant-eyes",
+  "open": "final/ant-eyes.mp4",
+  "title": "Ant eyes",
+  "objective": "Make a nature film without a camera: a walk through grass, a shoe, a phone and rain, seen from the height of an ant. The size of each object must look correct.",
+  "time": "8 h 1 min",
+  "usd": "$43.08"
+ },
+ "03": {
+  "folder": "builds/03-giant-objects",
+  "open": "final/giant-objects.mp4",
+  "title": "Giant objects",
+  "objective": "Put household objects with the size of mountains into landscapes, and make them look real: an iron on the sea, a vacuum cleaner above a forest.",
+  "time": "7 h 2 min",
+  "usd": "$45.46"
+ },
+ "04": {
+  "folder": "builds/04-rooftop-runner",
+  "open": "index.html",
+  "title": "Rooftop runner",
+  "objective": "Make a complete endless-running game in one file: jump, slide, trains, coins and speed, with a city that looks real and at least 50 frames per second.",
+  "time": "1 h 6 min",
+  "usd": "$12.01"
+ },
+ "05": {
+  "folder": "builds/05-house-drawings",
+  "open": "house-drawings.mp4",
+  "title": "House drawings",
+  "objective": "Design a house from rules and give a real CAD file with six drawing sheets. A script checks the sizes, and a film shows the drawings change into a 3D house.",
+  "time": "1 h 49 min",
+  "usd": "$25.93"
+ },
+ "06": {
+  "folder": "builds/06-black-hole-flight",
+  "open": "index.html",
+  "title": "Black hole flight",
+  "objective": "Calculate the bent light around a black hole and make a flight game from it: from a planet, through storm clouds, to the horizon.",
+  "time": "1 h 44 min",
+  "usd": "$17.42"
+ },
+ "07": {
+  "folder": "builds/07-chocolate-cake",
+  "open": "final/chocolate-cake.mp4",
+  "title": "Chocolate cake",
+  "objective": "Make a food commercial without a real cake: thick chocolate that flows, sponge, nuts, cream and a hand, with the light of a photo studio.",
+  "time": "5 h 14 min",
+  "usd": "$33.52"
+ },
+ "08": {
+  "folder": "builds/08-forest-drive",
+  "open": "index.html",
+  "title": "Forest drive",
+  "objective": "Drive a car through a dense forest in a browser. Show thousands of plants and correct tyre physics at the same time, without a large download.",
+  "time": "1 h 31 min",
+  "usd": "$20.27"
+ },
+ "09": {
+  "folder": "builds/09-pixel-fighters",
+  "open": "index.html",
+  "title": "Pixel fighters",
+  "objective": "Make smooth pixel-art fighting animation from code. 3D figures are changed into pixel pictures, so no picture is drawn by hand.",
+  "time": "49 min",
+  "usd": "$12.12"
+ },
+ "10": {
+  "folder": "builds/10-giant-city",
+  "open": "index.html",
+  "title": "Giant city",
+  "objective": "Let the player be a giant who picks up and throws cars in a city. Large hands near the camera must look and move correctly.",
+  "time": "1 h 8 min",
+  "usd": "$15.21"
+ },
+ "11": {
+  "folder": "builds/11-game-terms-film",
+  "open": "game-terms.mp4",
+  "title": "Ten game graphics terms",
+  "objective": "Teach ten graphics words with one boss fight. The fight stops, and a slider shows the picture with and without each technique. The data must be real.",
+  "time": "5 h 2 min",
+  "usd": "$39.04"
+ },
+ "12": {
+  "folder": "builds/12-oak-100-years",
+  "open": "oak-100-years.mp4",
+  "title": "One oak, 100 years",
+  "objective": "Show 100 years of one tree in 40 seconds. One growth rule must make the sprout, the storm damage, the seasons and the old oak.",
+  "time": "1 h 28 min",
+  "usd": "$16.06"
+ },
+ "13": {
+  "folder": "builds/13-street-circuit-sim",
+  "open": "index.html",
+  "title": "Street circuit simulator",
+  "objective": "Make a racing simulator on streets from real map data, with tyre, brake and air forces, opponents, damage, and a view from the driver seat.",
+  "time": "2 h 23 min",
+  "usd": "$26.53"
+ },
+ "14": {
+  "folder": "builds/14-one-marble",
+  "open": "final/one-marble.mp4",
+  "title": "One marble",
+  "objective": "Follow one glass marble through a chain of machines: rails, dominoes, gears, ink and pendulums. Glass and the timing of each contact must be correct.",
+  "time": "4 h 57 min",
+  "usd": "$32.11"
+ },
+ "15": {
+  "folder": "builds/15-art-history-walk",
+  "open": "film/art_history_walk.mp4",
+  "title": "Art history walk",
+  "objective": "Walk with a dog through one world that changes its painting style. Each style must be drawn live by a rule, not by a filter on a photo.",
+  "time": "4 h 2 min",
+  "usd": "$33.06"
+ },
+ "16": {
+  "folder": "builds/16-thread-website",
+  "open": "index.html",
+  "title": "Thread website",
+  "objective": "Design a one-page website for an invented AI product with one clear idea: thinking is thread. All pictures are threads that move and react, on a phone and on a desktop.",
+  "time": "3 h 21 min",
+  "usd": "$14.92"
+ },
+ "17": {
+  "folder": "builds/17-pirate-ship",
+  "open": "pirate-storm.mp4",
+  "title": "Pirate ship in a storm",
+  "objective": "Calculate a storm sea from wave physics, and let a ship move on it correctly. Make a film of it, and a page where the visitor sails the ship.",
+  "time": "1 h 18 min",
+  "usd": "$12.77"
+ },
+ "18": {
+  "folder": "builds/18-fjord-jet",
+  "open": "index.html",
+  "title": "Fjord jet",
+  "objective": "Test how much a low budget can do: a jet flight above the water between fjord walls, with mirror images and spray, in less than one hour.",
+  "time": "37 min",
+  "usd": "$7.69"
+ },
+ "19": {
+  "folder": "builds/19-evolution-walk",
+  "open": "evolution-walk.mp4",
+  "title": "Six million years of walking",
+  "objective": "Tell a long history in one camera move: a figure walks from left to right through 12 periods, and body, tools and landscape change.",
+  "time": "1 h 14 min",
+  "usd": "$22.65"
+ },
+ "20": {
+  "folder": "builds/20-pelican-film",
+  "open": "light-delivery.mp4",
+  "title": "Light Delivery",
+  "objective": "Make a complete short comic film: a story, characters, drawing style, music and sound, all from code, with the same look in each shot.",
+  "time": "1 h 12 min",
+  "usd": "$15.18"
+ }
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Showcase gallery</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--soft:#cbd5e1;--mut:#94a3b8;--a:#fb923c;--b:#2dd4bf;--line:#334155}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+main{max-width:1360px;margin:0 auto;padding:40px 24px 72px}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:24px;margin:52px 0 4px}
+p{margin:0;max-width:72ch}.lead,.hint{color:var(--soft)}.hint{font-size:15px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:24px}
+article{background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pic{display:block;aspect-ratio:16/9;background:#000;width:100%}
+img.pic{object-fit:cover}video.pic{object-fit:contain}
+.txt{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+h3{font-size:19px;margin:0;line-height:1.3}h3 span{color:var(--a);margin-right:8px;font-variant-numeric:tabular-nums}
+.fact{color:var(--mut);font-size:14px}.bad{font-size:14px;color:var(--soft)}
+.go{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:15px}
+a{color:var(--b)}
+.main{background:var(--b);color:#062a26;font-weight:600;text-decoration:none;border-radius:8px;padding:8px 16px}
+.main:hover{background:#5eead4}
+a:focus-visible,video:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+ul{margin:10px 0 0;padding-left:20px;color:var(--soft)}li{margin:4px 0}
+.aim{color:var(--text);margin:2px 0 8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Showcase gallery</h1>
+<p class="lead">Claude Opus 5.6 re-created 20 showcases from <a href="https://www.youtube.com/watch?v=wrbNe7A8GVE">a video by Code With Sahand</a>. The ideas belong to the original creators; each card links to its original. Each card starts with the objective. No picture is equal to its reference; each card names the largest faults. <a href="attributions.html">Attributions and original work</a> · <a href="development-journey.html">How it was made: the development journey</a> · <a href="faults.html">Known faults</a> · <a href="hardware.html">Hardware, time and memory</a> · <a href="prompts.html">Prompts and cost</a></p>
+
+<p class="lead" style="margin-top:14px"><b>Do you want to make your own?</b> The <a href="playbook.html">playbook</a> has an idea machine, 20 project ideas, a workflow and a prompt to copy.</p>
+
+<h2>Watch</h2>
+<p class="hint">Press play on a film. The full-screen button is at the lower right of the film.</p>
+<div class="grid" id="watch"></div>
+
+<h2>Play</h2>
+<p class="hint">Each one opens in a new tab. Open one game at a time, because they use the same GPU. Esc or M shows the keys.</p>
+<div class="grid" id="play"></div>
+
+<p>All 20 showcases are finished first versions. Status: 26 December 2026, 19:05.</p>
+</main>
+<script>
+// One line for each showcase: [number, title, folder, film file or '' for a page, facts, largest faults, [[link text, path]...]]
+const LIST = [
+['11','Ten game graphics terms','builds/11-game-terms-film','game-terms.mp4','180 s, 1920x1080, 8 compare rounds','Ambient occlusion is hard to see. The mask has a flat face, and the boss stands too upright.',[]],
+['02','Ant eyes','builds/02-ant-eyes','final/ant-eyes.mp4','55 s, 1280x720, 4 to 11 compare rounds for each shot','At 28 s, the trouser legs end in the sky without a body. At 11.4 s, the rear part of an ant jumps. The candy bear is too smooth.',[['One frame per second','final/one-per-second.jpg']]],
+['03','Giant objects','builds/03-giant-objects','final/giant-objects.mp4','30 s, 1280x720, 5 compare rounds; shots 2, 4 and 6 have full notes for only 3','The trees look like groups of balls, and the side of the iron is too straight. The snow sheet looks like felt.',[['One frame per second','final/seconds.jpg']]],
+['07','Chocolate cake','builds/07-chocolate-cake','final/chocolate-cake.mp4','16 s, 1280x720, 4 compare rounds for each shot and 1 for the colours','The glaze is smoother than in the reference. The hand has little detail, and the sponge looks like stone in some places.',[['One frame per second','final/film-1-per-second.jpg']]],
+['15','A walk through art history','builds/15-art-history-walk','film/art_history_walk.mp4','172 s, six styles, 6 compare rounds for each style. To walk yourself, double-click start.cmd in builds/15-art-history-walk','Text in the Dada town is mirrored or upside down. The title board covers the dog at 88 s. The dabs in pointillism are too large.',[['Six styles','final/six_styles.jpg']]],
+['14','One marble, a thousand miracles','builds/14-one-marble','final/one-marble.mp4','42 s, 1280x720, 4 compare rounds','The glass blades look like plastic. The marble is very small or out of the picture for a part of the domino scene.',[['One frame per second','final/film-1-per-second.jpg']]],
+['19','Six million years of walking','builds/19-evolution-walk','evolution-walk.mp4','58 s, 6 compare rounds','A car in the city is transparent (44 s). Pieces of a later bridge are in the air in the first city (34 s). Dark columns hide the changes 8 times.',[]],
+['12','One oak, 100 years','builds/12-oak-100-years','oak-100-years.mp4','40 s, 6 compare rounds','The broken branch disappears at 19.8 s, and the swing appears suddenly at 20.4 s. The storm tree is too regular.',[]],
+['20','Light Delivery, a pelican film','builds/20-pelican-film','light-delivery.mp4','100 s, 5 compare rounds','At 70 s, the boots of the cat and a cabin wall show through the hull. The open mouth of the cat is a red ball.',[]],
+['17','Pirate ship in a storm','builds/17-pirate-ship','pirate-storm.mp4','35 s, 6 compare rounds','The near waves are too low, and the large breaking wave is missing.',[['Sail the ship','index.html']]],
+['05','House drawings','builds/05-house-drawings','house-drawings.mp4','30 s, 6 sheets, 94 of 94 checks passed','The room names on the plan are too small. The design is a concept, not for construction.',[['Floor plan','sheets/A-101.png'],['All sheets','sheets/']]],
+['10','Giant in the city','builds/10-giant-city','','24 of 24 tests passed, 8 compare rounds','The hands look less natural than in the reference. A red line runs along the office ceiling.',[]],
+['13','Street circuit simulator','builds/13-street-circuit-sim','','Physics, race and 69 control tests passed, 8 compare rounds, 114 to 144 frames per second','A large grey wall is behind the grandstand. A car without its two right wheels stays level. Gloves and arms have no folds.',[]],
+['08','Forest drive','builds/08-forest-drive','','44 control and physics tests passed, 8 compare rounds, 59 to 93 frames per second','The bamboo leaves near the lane look like flat cards. The car is too dark at night.',[['Lane tour','final/lane-tour.jpg']]],
+['04','Rooftop runner','builds/04-rooftop-runner','','34 of 34 tests passed, 8 compare rounds, 51 to 87 frames per second','The brick walls repeat and look too clean. The glass towers at the bridge are too bright.',[]],
+['06','Black hole flight','builds/06-black-hole-flight','','39 play checks passed, 8 compare rounds','The gas disk is too bright and coarse.',[]],
+['09','Pixel fighters','builds/09-pixel-fighters','','60 of 60 tests passed, 6 compare rounds','One hit plant has the wrong position and colour.',[]],
+['16','Skein, a website made of thread','builds/16-thread-website','','61 of 61 tests passed, 5 compare rounds','The first screen is too dark. On the Intel GPU it drops below 60 frames per second. Thanks to @tobiadonadon_: three headlines, the thread idea and the order of the sections come from their website "Ravel".',[]],
+['18','Fjord jet','builds/18-fjord-jet','','3 compare rounds','The mirror image of the jet on the water is broken into patches.',[['Picture','final/b.jpg']]],
+['01','Ocean splitter, pilot','pilot/01-ocean-splitter','','8 compare rounds','It is below the original. After Esc, the water and the sound continue.',[['Picture','final/a.jpg']]],
+];
+// Objective and original of each showcase: [objective, creator, X post]
+const INFO = {"01": ["Test if one prompt can make a playable sea that opens and closes. The water must react to two hands, and the sea must contain a whale, a tornado and a ship.", "Haruk9an", "2136225898080989487"],
+"02": ["Make a nature film without a camera: a walk through grass, a shoe, a phone and rain, seen from the height of an ant. The size of each object must look correct.", "Jeremybtc", "2135816896213864585"],
+"03": ["Put household objects with the size of mountains into landscapes, and make them look real: an iron on the sea, a vacuum cleaner above a forest.", "higgsfield_ai", "2135472236412928418"],
+"04": ["Make a complete endless-running game in one file: jump, slide, trains, coins and speed, with a city that looks real and at least 50 frames per second.", "Leo_Elory", "2136176405067223504"],
+"05": ["Design a house from rules and give a real CAD file with six drawing sheets. A script checks the sizes, and a film shows the drawings change into a 3D house.", "Solvaix", "2135464430284464411"],
+"06": ["Calculate the bent light around a black hole and make a flight game from it: from a planet, through storm clouds, to the horizon.", "hakimieiqbal", "2136071388855251072"],
+"07": ["Make a food commercial without a real cake: thick chocolate that flows, sponge, nuts, cream and a hand, with the light of a photo studio.", "DhruvvSaroha", "2135477256680333553"],
+"08": ["Drive a car through a dense forest in a browser. Show thousands of plants and correct tyre physics at the same time, without a large download.", "LexnLin", "2135779173344194869"],
+"09": ["Make smooth pixel-art fighting animation from code. 3D figures are changed into pixel pictures, so no picture is drawn by hand.", "hakimieiqbal", "2135708835759210558"],
+"10": ["Let the player be a giant who picks up and throws cars in a city. Large hands near the camera must look and move correctly.", "Haruk9an", "2136114867782434920"],
+"11": ["Teach ten graphics words with one boss fight. The fight stops, and a slider shows the picture with and without each technique. The data must be real.", "kevin_t_ngo", "2136180513711026574"],
+"12": ["Show 100 years of one tree in 40 seconds. One growth rule must make the sprout, the storm damage, the seasons and the old oak.", "Lionieio", "2136182434861559911"],
+"13": ["Make a racing simulator on streets from real map data, with tyre, brake and air forces, opponents, damage, and a view from the driver seat.", "floroz87", "2136037133592789109"],
+"14": ["Follow one glass marble through a chain of machines: rails, dominoes, gears, ink and pendulums. Glass and the timing of each contact must be correct.", "pankajkumar_dev", "2135164752267780355"],
+"15": ["Walk with a dog through one world that changes its painting style. Each style must be drawn live by a rule, not by a filter on a photo.", "alexyz", "2136026353879134719"],
+"16": ["Design a one-page website for an invented AI product with one clear idea: thinking is thread. All pictures are threads that move and react, on a phone and on a desktop.", "tobiadonadon_", "2135435197394899397"],
+"17": ["Calculate a storm sea from wave physics, and let a ship move on it correctly. Make a film of it, and a page where the visitor sails the ship.", "0xtobiet_", "2135237344240226717"],
+"18": ["Test how much a low budget can do: a jet flight above the water between fjord walls, with mirror images and spray, in less than one hour.", "pr0mptcat", "2135121704804548676"],
+"19": ["Tell a long history in one camera move: a figure walks from left to right through 12 periods, and body, tools and landscape change.", "bigoma_x", "2135616109868912682"],
+"20": ["Make a complete short comic film: a story, characters, drawing style, music and sound, all from code, with the same look in each shot.", "legit_api", "2135428661297959018"]};
+const el = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); e.append(...c); return e; };
+for (const [no, title, dir, film, fact, bad, links] of LIST) {
+  const [aim, who, post] = INFO[no];
+  const thumb = `builds/thumbs/${no}.jpg`, home = `${dir}/index.html`;
+  const pic = film
+    ? el('video', { className: 'pic', controls: true, preload: 'none', poster: thumb, src: `${dir}/${film}` })
+    : el('a', { href: home, target: '_blank', tabIndex: -1 }, el('img', { className: 'pic', src: thumb, alt: `Picture of ${title}` }));
+  if (film) pic.setAttribute('aria-label', title);
+  const go = el('div', { className: 'go' });
+  if (!film) go.append(el('a', { className: 'main', href: home, target: '_blank', textContent: no === '16' ? 'Open' : 'Play' }));
+  for (const [t, p] of links) go.append(el('a', { href: `${dir}/${p}`, target: '_blank', textContent: t }));
+  for (const [t, h] of [['How it was made', `development-journey.html#s${no}`], ['All known faults', `faults.html#f${no}`], [`Original by @${who}`, `https://x.com/${who}/status/${post}`]]) go.append(el('a', { href: h, target: '_blank', textContent: t }));
+  document.getElementById(film ? 'watch' : 'play').append(el('article', {}, pic, el('div', { className: 'txt' },
+    el('h3', {}, el('span', { textContent: no }), title), el('div', { className: 'aim', textContent: aim }), el('div', { className: 'fact', textContent: fact }),
+    el('div', { className: 'bad', textContent: 'Largest faults: ' + bad }), go)));
+}
+// One film at a time
+document.addEventListener('play', e => document.querySelectorAll('video').forEach(v => v !== e.target && v.pause()), true);
+</script>
+</body>
+</html>

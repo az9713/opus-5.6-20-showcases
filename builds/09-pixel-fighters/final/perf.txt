@@ -1,0 +1,11 @@
+shot a {"fps":358.5,"p99ms":4.2,"scale":3,"picture":"640x360"}
+shot b {"fps":434.7,"p99ms":3.6,"scale":3,"picture":"640x360"}
+shot c {"fps":417.9,"p99ms":3.9,"scale":3,"picture":"640x360"}
+shot d {"fps":380.9,"p99ms":3.7,"scale":3,"picture":"640x360"}
+load ms 1618
+fight meadow {"fps":337.3,"p99ms":5.2,"scale":3,"picture":"640x360"}
+fight plaza {"fps":319.7,"p99ms":5.9,"scale":3,"picture":"640x360"}
+fight dial {"fps":293.1,"p99ms":6.8,"scale":3,"picture":"640x360"}
+showcase {"fps":294.7,"p99ms":6.5,"scale":3,"picture":"640x360"}
+showcase low {"fps":281,"p99ms":6.9,"scale":3,"picture":"640x360"}
+ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)

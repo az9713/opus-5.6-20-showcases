@@ -1,0 +1,41 @@
+<!doctype html><!-- This page contains three.js r188 (https://threejs.org), changed only by the packing tool.
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+Other credits: attributions.html in the project folder. --><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nox: fall into a black hole</title>
+<style>:root{--a:#ffb054;--w:#f4f1ea}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--w);font:300 14px/1.5 "Segoe UI",system-ui,sans-serif}#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+#hud{position:fixed;inset:0;pointer-events:none;transition:opacity .6s;text-shadow:0 0 6px rgba(0,0,0,.75)}#hud.off{opacity:0}.cap{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}.am{color:var(--a)}
+#sp,#al{position:absolute;bottom:26px}#sp{left:30px}#al{right:30px;text-align:right}.big{font-size:34px;line-height:1.12;font-weight:200;font-variant-numeric:tabular-nums}
+#bo{position:absolute;left:50%;bottom:32px;width:174px;margin-left:-87px}#bo div{display:flex;justify-content:space-between}#bo i{display:block;height:2px;margin-top:5px;background:rgba(255,255,255,.25)}#bo i b{display:block;height:2px;width:0;background:var(--w)}
+#scale{position:absolute;right:30px;top:24%;height:61%;width:120px;border-right:1px solid rgba(255,255,255,.3)}#scale span{position:absolute;right:9px;transform:translateY(-50%);font-size:10px;font-weight:600;white-space:nowrap;opacity:.75}#scale span.am{opacity:1}#scale em{position:absolute;right:-9px;width:0;height:0;border:4px solid transparent;border-right-color:#fff;margin-top:-4px}
+#ck{position:absolute;left:30px;top:28px;display:grid;grid-template-columns:auto auto;gap:1px 22px;font-variant-numeric:tabular-nums}#ap{position:absolute;left:30px;top:26px}#ap b{display:block;font-size:14px;font-weight:600}#ap span{font-size:11px}
+#fps{position:absolute;right:30px;top:28px}#msg{position:absolute;left:0;right:0;top:16.5%;text-align:center;opacity:0;transition:opacity .8s}#msg.on{opacity:1}#msg b{display:block;font-weight:300;font-size:25px}#msg span{font-size:13px}
+#note{position:absolute;left:0;right:0;top:25%;text-align:center;font-weight:600;opacity:0;transition:opacity .5s}#note.on{opacity:1}#dm{position:absolute;left:30px;bottom:112px;opacity:0;transition:opacity .6s}#dm.on{opacity:1}#dm canvas{vertical-align:bottom;margin-right:16px}#dm dl{display:inline-grid;grid-template-columns:auto 38px 46px;gap:0 9px;margin:0;align-items:center}#dm dd{margin:0;text-align:right;font-size:11px;font-weight:600}#dm i{height:2px;background:rgba(255,255,255,.18);display:block}#dm i b{display:block;height:2px;background:var(--a)}#dm p{margin:0 0 10px;font-size:12px;font-weight:400}
+.mk{position:absolute;transform:translate(-50%,-5px);text-align:center;font-size:11px;line-height:1.35}.mk:before{content:"";display:block;width:9px;height:9px;margin:0 auto 5px;border:1px solid #fff;border-radius:50%}#hint{position:absolute;left:0;right:0;bottom:74px;text-align:center;font-size:12px;opacity:.85}
+.pan{position:fixed;inset:0;display:none;overflow:auto;background:linear-gradient(90deg,rgba(4,4,8,.88),rgba(4,4,8,.62) 60%,rgba(4,4,8,.25));padding:6vh 6vw}.pan.on{display:block}h1{font-weight:200;font-size:44px;line-height:1.1;margin:0 0 8px}h2{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin:0 0 10px}.pan p{max-width:56ch;margin:0 0 14px;font-size:15px}.cols{display:flex;flex-wrap:wrap;gap:34px 60px;margin-top:22px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0}.keys dt{font-weight:600;white-space:nowrap}.keys dd{margin:0}button{font:400 15px "Segoe UI",system-ui,sans-serif;color:var(--w);background:none;border:0;border-bottom:1px solid rgba(255,255,255,.18);padding:7px 2px;text-align:left;cursor:pointer;display:block;width:100%}button:hover,button:focus-visible{color:var(--a);border-color:var(--a);outline:0}button.go{width:auto;display:inline-block;border:1px solid var(--a);padding:11px 26px;margin:8px 14px 0 0;font-size:17px}button.on{color:var(--a)}label{display:grid;grid-template-columns:74px 160px;align-items:center;gap:10px;margin:6px 0}input{accent-color:var(--a)}
+#end{background:rgba(0,0,0,.0);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}#end.on{transition:opacity 2.5s;opacity:1;visibility:visible}#end div{max-width:62ch}#end p{font-size:18px;line-height:1.6}#load{position:fixed;inset:0;display:grid;place-items:center;background:#000;font-size:16px;transition:opacity 1s}#load.off{opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style></head><body><canvas id="c"></canvas>
+<div id="hud" class="off"><div id="ck" class="cap"></div><div id="ap"><b></b><span></span></div><div id="fps" class="cap"></div><div id="msg"><b></b><span></span></div><div id="note"></div><div id="marks"></div>
+<div id="dm"><p></p><canvas width="72" height="84"></canvas><dl class="cap"></dl></div><div id="sp"><div class="cap am" id="md"></div><div class="big" id="sv"></div><div class="cap" id="su"></div></div><div id="bo" class="cap"><div><span>Boost</span><span id="bt">Unlimited</span></div><i><b></b></i></div><div id="hint"></div>
+<div id="scale"></div><div id="al"><div class="cap" id="ac"></div><div class="big" id="av"></div><div class="cap" id="au"></div></div></div>
+<div id="start" class="pan"><h1>Nox</h1><p>A small burnt planet, twenty horizon radii from a black hole of 100,000 suns. Take off, climb through the storm, cross the disk, and fall in.</p><button class="go" id="b1">Start the flight</button><button class="go" id="b2">Fly the whole way on autopilot</button><div class="cols"><div><h2>Keys</h2><dl class="keys" id="keys"></dl></div></div></div>
+<div id="menu" class="pan" role="dialog" aria-label="Pause menu"><h1>Paused</h1><button class="go" id="b3">Continue</button><button class="go" id="b4">Start again</button><div class="cols"><div style="min-width:230px"><h2>Fly to a place</h2><div id="places"></div></div><div><h2>Keys</h2><dl class="keys" id="keys2"></dl></div><div><h2>Sound</h2><label>All<input type="range" min="0" max="1" step=".01" id="s0"></label><label>Ship<input type="range" min="0" max="1" step=".01" id="s1"></label><label>Space<input type="range" min="0" max="1" step=".01" id="s2"></label><h2 style="margin-top:24px">Picture</h2><button id="q1">High quality</button><button id="q0">Low quality</button></div><div style="max-width:44ch"><h2>What is real</h2><p id="phys" style="font-size:13px"></p></div></div></div>
+<div id="end" class="pan"><div><p id="et"></p><button class="go" id="b5">Fly again</button></div></div><div id="load" role="status">Nox is forming. The first start takes up to 30 seconds.</div><script>/*BUNDLE*/</script></body></html>

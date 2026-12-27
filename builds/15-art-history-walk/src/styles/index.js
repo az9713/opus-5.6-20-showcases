@@ -1,0 +1,1 @@
+import a from './point.js'; import b from './wood.js'; import c from './tene.js'; import d from './deco.js'; import e from './op.js'; import f from './dada.js'; export const STYLES = [a, b, c, d, e, f];

@@ -1,0 +1,1 @@
+{ "name": "08-forest-drive", "version": "1.0.0", "type": "module", "private": true, "dependencies": { "esbuild": "^0.28.2", "three": "^0.188.0" } }

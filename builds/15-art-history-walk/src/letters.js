@@ -1,0 +1,6 @@
+// Tools for the lettering on the 1100 x 440 title canvas. The fonts are the ones on the PC, with a general font as the reserve.
+import { rng } from './util.js'; let mc;
+export function mask(text, font, x, y, sp = 0) { mc ||= document.createElement('canvas'); mc.width = 1100; mc.height = 440; const c = mc.getContext('2d', { willReadFrequently: true }); c.clearRect(0, 0, 1100, 440); c.font = font; c.fillStyle = '#000'; c.letterSpacing = sp + 'px'; c.fillText(text, x, y); const d = c.getImageData(0, 0, 1100, 440).data; return (a, b) => { a |= 0; b |= 0; return a >= 0 && b >= 0 && a < 1100 && b < 440 && d[(b * 1100 + a) * 4 + 3] > 127; }; }
+export const text = (c, s, font, x, y, { fill, stroke, w = 4, sp = 0 } = {}) => { c.font = font; c.letterSpacing = sp + 'px'; c.lineJoin = 'round'; if (stroke) { c.lineWidth = w; c.strokeStyle = stroke; c.strokeText(s, x, y); } if (fill) { c.fillStyle = fill; c.fillText(s, x, y); } };
+export const caption = (c, s, font, fill, stroke, x = 62, y = 380, w = 8) => { c.font = font; let l = '', yy = y - (c.measureText(s).width > 1010 ? 46 : 0); for (const q of s.split(/(?<= )/)) { if (c.measureText(l + q).width > 1010) { text(c, l, font, x, yy, { fill, stroke, w }); l = ''; yy += 46; } l += q; } text(c, l, font, x, yy, { fill, stroke, w }); };
+export { rng };

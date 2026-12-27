@@ -1,0 +1,8 @@
+// release the whale while the player looks straight at a wall
+import { createRequire } from 'module'; import { pathToFileURL } from 'url';
+const { chromium } = createRequire('C:/Users/YOU/AppData/Roaming/npm/node_modules/playwright/package.json')('playwright');
+const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--use-angle=d3d11', '--force_high_performance_gpu'] });
+try { const p = await b.newPage({ viewport: { width: 1280, height: 720 } }); await p.goto(pathToFileURL('index.html').href); await p.waitForFunction('window.__ready'); const W = ms => p.waitForTimeout(ms); let mx = 640, my = 360; await p.mouse.move(mx, my); await p.mouse.down(); await W(4000); await p.mouse.up();
+  for (let k = 0; k < 60; k++) { const q = await p.evaluate(() => { const g = window.__game.G, e = g.eye(); let b = null; for (const w of g.whales) { const d = w.p.clone().sub(e), l = d.length(); if (!b || l < b.l) b = { l, y: Math.atan2(-d.x, -d.z), p: Math.asin(d.y / l) }; } const a = b.y - g.yaw; return [-Math.atan2(Math.sin(a), Math.cos(a)) / .0021, -(b.p - g.pitch) / .0021]; }); if (Math.abs(q[0]) < 25 && Math.abs(q[1]) < 25) break; mx += Math.max(-120, Math.min(120, q[0])); my += Math.max(-120, Math.min(120, q[1])); await p.mouse.move(mx, my); await W(20); }
+  await p.mouse.down({ button: 'right' }); await W(2600); await p.mouse.up({ button: 'right' }); const t = Date.now(); let last = ''; while (Date.now() - t < 5000) { const s = await p.evaluate(() => [window.__game.s.whales.map(w => w.st).join(), !!window.__game.s.lastSplash]); const k = s.join(' splash='); if (k !== last) console.log(((Date.now() - t) / 1000).toFixed(2), 's', last = k); await W(30); }
+} finally { await b.close(); }

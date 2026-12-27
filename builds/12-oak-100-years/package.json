@@ -1,0 +1,1 @@
+{ "name": "12-oak-100-years", "version": "1.0.0", "private": true, "type": "module", "dependencies": { "esbuild": "^0.28.2", "three": "^0.188.0" } }

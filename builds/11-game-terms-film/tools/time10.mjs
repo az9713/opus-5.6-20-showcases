@@ -1,0 +1,8 @@
+// node tools/time10.mjs [w h n] : time of 10 frames of the final size, in one Chrome, 5 of play and 5 of the stop. Two frames of the same shot before each measured frame
+import { createRequire } from 'module'; import path from 'path'; import { pathToFileURL } from 'url';
+const { chromium } = createRequire('C:/Users/YOU/AppData/Roaming/npm/node_modules/playwright/package.json')('playwright'), [, , w = 1920, h = 1080, n = 32] = process.argv;
+const br = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--use-angle=d3d11', '--force_high_performance_gpu', '--disable-gpu-watchdog'] });
+try { const p = await br.newPage(); await p.goto(pathToFileURL(path.resolve('index.html')).href + `?w=${w}&h=${h}&n=${n}`, { timeout: 180000 }); await p.waitForFunction('window.__ready===true', null, { timeout: 180000 }); const S = { play: 0, stop: 0 };
+  for (const [k, t] of [['play', 4], ['play', 9.5], ['stop', 16], ['play', 41.5], ['stop', 52], ['stop', 84], ['play', 105.5], ['stop', 116], ['play', 177], ['stop', 146]]) { await p.evaluate(t => { seek(t - .1); seek(t - .066); }, t); await p.evaluate('grab()'); const a = Date.now(); await p.evaluate(t => seek(t), t); const b = Date.now(); await p.evaluate('grab()'); const c = Date.now(); console.log(k, t, b - a, '+', c - b, 'ms'); S[k] += (c - a) / 5; }
+  const play = 12.4 + 3.6 * 10, stop = 180 - play; console.log('mean play', S.play.toFixed(0), 'mean stop', S.stop.toFixed(0), '-> 5400 frames:', ((play * S.play + stop * S.stop) * 30 / 3.6e6).toFixed(2), 'h');
+} finally { await br.close(); }

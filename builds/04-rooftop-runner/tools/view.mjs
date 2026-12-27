@@ -1,0 +1,2 @@
+// node tools/view.mjs OUT "JS with g (game)" [w h] : fixed state a, then own code, then a picture
+import { open, root } from './lib.mjs'; const [, , out, js, w = 1280, h = 720, q = '?shot=a'] = process.argv; const { b, p } = await open(q, +w, +h); try { console.log(JSON.stringify(await p.evaluate(js => { const g = window.game; const r = (0, eval)('(g)=>{' + js + '}')(g); g.view.render(g.focus, true); g.view.render(g.focus, true); return r; }, js) ?? null)); await p.screenshot({ path: `${root}/shots/${out}` }); } finally { await b.close(); }

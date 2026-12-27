@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Attributions and original work</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--soft:#cbd5e1;--mut:#94a3b8;--a:#fb923c;--b:#2dd4bf;--line:#334155}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:40px 24px 72px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-size:24px;margin:48px 0 8px}
+p,li{max-width:78ch}p{margin:0 0 12px;color:var(--soft)}li{margin:4px 0;color:var(--soft)}
+a{color:var(--b)}a:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.tab{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--card);color:var(--mut);font-weight:600}tr:last-child td{border-bottom:0}
+.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+<p><a href="gallery.html">Showcase gallery</a> · <a href="playbook.html">Playbook for your own project</a></p>
+<h1>Attributions and original work</h1>
+<p>This page covers all 20 showcases in the gallery. It lists the code, tools and data from other people, and then the work that was made for this project. Checked on 2026-12-26.</p>
+<p>Claude Opus 5.6 (Anthropic) wrote the project code, under the direction of the project owner. The ideas and the reference pictures come from the original creators. <a href="prompts.html">The prompt page</a> names each creator and links to the original post.</p>
+
+<h2>1. Code, fonts and data from other people inside the results</h2>
+<div class="tab"><table>
+<tr><th>Item</th><th>Author and licence</th><th>Where and how</th></tr>
+<tr><td><a href="https://threejs.org">three.js</a> r188</td><td>three.js authors, MIT</td><td>All except 02, 03, 07, 14, 15 and 16. Used for the WebGL renderer, vector mathematics, basic shapes and triangulation. The add-on modules of three.js are not used. The packing tool made it smaller; there is no other change. The licence text is at the top of each page.</td></tr>
+<tr><td><a href="https://github.com/ateliertriay/bricolage">Bricolage Grotesque</a></td><td>The Bricolage Grotesque Project Authors, SIL Open Font License 1.1</td><td>16 only. The files are changed: only Latin characters are kept, and weight 500 is calculated from weights 400 and 700. The licence text is at the top of the page and in <code>builds/16-thread-website/src/BricolageGrotesque-OFL.txt</code>.</td></tr>
+<tr><td>Street and building map</td><td>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Open Database License</td><td>13 only. Changed: two parts of the harbour circuit do not follow the map. The start screen shows the credit.</td></tr>
+<tr><td>Terrain Tiles (ground height)</td><td>Mapzen, on AWS Open Data. Data courtesy of the U.S. Geological Survey (3DEP, SRTM, GMTED2010). Produced using Copernicus data and information funded by the European Union (EU-DEM layers). Also possible: offene Daten Oesterreichs (DGM Oesterreich) and NOAA (ETOPO1).</td><td>13: the start screen shows the credit. 03: five real landscapes (Marble Canyon, White River valley, Elk Mountains, Great Aletsch glacier, Lake Garda), changed with calculated erosion. The film does not show the credit, so give it in the text when you publish the film.</td></tr>
+<tr><td>8 surface textures and 3 skies from <a href="https://polyhaven.com/license">Poly Haven</a></td><td>Rob Tuytel, Dario Barresi, Rico Cilliers, James Ray Cock, Jenelle van Heerden, Greg Zaal, Jarod Guest, Sergej Majboroda. Licence CC0 1.0</td><td>03 only. <code>builds/03-giant-objects/SOURCES.md</code> lists each file.</td></tr>
+<tr><td>3 skies and 3 surface textures from <a href="https://polyhaven.com/license">Poly Haven</a>, 1 leaf from <a href="https://ambientcg.com/a/LeafSet012">ambientCG</a></td><td>Andreas Mischok, Alexander Scholten, Dimitrios Savva, Jarod Guest, Michael Jenkins, Dario Barresi, Rob Tuytel, Amal Kumar; ambientCG. Licence CC0 1.0</td><td>02 only. <code>builds/02-ant-eyes/SOURCES.md</code> lists each file.</td></tr>
+</table></div>
+
+<h2>2. Short published formulas in the code</h2>
+<p>Claude wrote these lines from memory. They are the same as, or very near to, published code. Each one is 1 to about 15 lines.</p>
+<div class="tab"><table>
+<tr><th>Formula</th><th>Credit</th><th>Showcases</th></tr>
+<tr><td>Film colour curve, ACES fit with matrices</td><td>Stephen Hill (<a href="https://community.acescentral.com/t/aces-on-playcanvas/4478">copy with his credit</a>)</td><td class="n">04, 08, 10, 11, 12, 13, 17, 19</td></tr>
+<tr><td>Film colour curve, short ACES fit</td><td><a href="https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/">Krzysztof Narkowicz</a></td><td class="n">06</td></tr>
+<tr><td>"Hash without Sine" random functions</td><td>David Hoskins, 2014, MIT (licence seen in a <a href="https://gist.github.com/moonheart08/b7a3270c97b028390152ec1e2ac94e2a">copy</a>, not on the original page)</td><td class="n">01, 04, 08, 10, 11, 12, 13, 15, 16, 17, 19, 20</td></tr>
+<tr><td>Sine random function (constant 43758.5453)</td><td>Common shader code; the first author is not known</td><td class="n">01, 04, 05, 06, 09, 10, 13, 16, 17, 18, 20</td></tr>
+<tr><td>mulberry32 random numbers</td><td><a href="https://gist.github.com/tommyettinger/46a874533244883189143505d203312c">Tommy Ettinger</a>, public domain</td><td class="n">01, 04, 05, 06, 08, 09, 10, 11, 12, 13, 17, 18, 19, 20</td></tr>
+<tr><td>Integer hash constants</td><td>The same constants are in xxHash by Yann Collet (from memory, not checked)</td><td class="n">01, 06, 12, 18</td></tr>
+<tr><td>Interleaved gradient noise</td><td><a href="https://blog.demofox.org/2022/01/01/interleaved-gradient-noise-a-different-kind-of-low-discrepancy-sequence/">Jorge Jimenez, 2014</a></td><td class="n">04, 06, 08, 10, 11, 12, 13, 18, 19</td></tr>
+<tr><td>Smooth minimum of two shapes</td><td><a href="https://iquilezles.org/articles/smin">Inigo Quilez</a></td><td class="n">01, 02, 04, 07, 10, 11, 15, 19</td></tr>
+<tr><td>FXAA edge smoothing, short version</td><td>NVIDIA (Timothy Lottes, from memory). The WebGL form is near to <a href="https://github.com/mattdesl/glsl-fxaa">glsl-fxaa</a> (MIT), which credits Geeks3D and Armin Ronacher.</td><td class="n">15, 17</td></tr>
+</table></div>
+<p>The licences of the Hill, Narkowicz, Jimenez and Quilez code were not found in the check. Read their pages before a commercial use.</p>
+
+<h2>3. Published methods with code written for this project</h2>
+<p>The method comes from the literature. The code is written for this project. Names without a link are from memory.</p>
+<div class="tab"><table>
+<tr><th>Method</th><th>Origin</th><th>Showcases</th></tr>
+<tr><td>Tree growth by space colonization</td><td><a href="https://algorithmicbotany.org/papers/colonization.egwnp2007.html">Runions, Lane and Prusinkiewicz, 2007</a></td><td class="n">12</td></tr>
+<tr><td>Ocean waves with the JONSWAP spectrum and a Fourier transform on the GPU</td><td>Hasselmann and others, 1973; Jerry Tessendorf, 2001</td><td class="n">17; 03 on the processor</td></tr>
+<tr><td>Erosion by water drops, cloth as points at fixed distances, noise, height fog</td><td>Hans Theobald Beyer, 2015; Mueller, Heidelberger, Hennix and Ratcliff, 2007; Ken Perlin, 1985; Steven Worley, 1996; Carsten Wenzel, 2006, and Inigo Quilez</td><td class="n">03</td></tr>
+<tr><td>Bent light around a black hole</td><td>Schwarzschild metric, solved step by step (Runge-Kutta)</td><td class="n">06</td></tr>
+<tr><td>Surface from a distance field (marching cubes), smooth camera curves</td><td>Lorensen and Cline, 1987, in the version of Lewiner and others, 2003 (scikit-image); Fritsch and Butland; Ken Perlin</td><td class="n">02</td></tr>
+<tr><td>Surface from a density field (surface nets)</td><td>Sarah Gibson, 1998</td><td class="n">01, 04, 10, 11, 15, 18, 19</td></tr>
+<tr><td>Light reflection on rough surfaces (GGX)</td><td>Walter and others, 2007</td><td class="n">08, 11, 12, 13, 17, 18</td></tr>
+<tr><td>Tyre grip curve ("magic formula")</td><td>Hans Pacejka and others; car values after Perantoni and Limebeer, 2014 (from memory)</td><td class="n">08, 13</td></tr>
+<tr><td>Forest rendering plan: light grid, plants photographed at the start, live reflection</td><td><a href="https://github.com/Leonxlnx/komorebi">komorebi</a> by Leonxlnx, MIT. Two documents were read; no code was copied.</td><td class="n">08</td></tr>
+<tr><td>Soft shadows, temporal filter and glow</td><td>Randima Fernando; Marco Salvi; Brian Karis; Jorge Jimenez</td><td class="n">08</td></tr>
+<tr><td>Light in the air, moving ground grids, noise, sample sequences and other small methods</td><td>Henyey and Greenstein; Filip Strugar; Ken Perlin; Steven Worley; Martin Roberts. The full list is in <code>builds/08-forest-drive/REPORT.md</code>.</td><td class="n">08</td></tr>
+<tr><td>Thin film of a thick fluid (lubrication equation), noise for surface detail and air holes</td><td>Osborne Reynolds, 1886; Ken Perlin, 1985 and 2002; Steven Worley, 1996</td><td class="n">07</td></tr>
+<tr><td>Stronger reflection at flat angles</td><td>Christophe Schlick, 1994</td><td class="n">01, 04, 05, 06, 08, 10, 11, 12, 13, 17, 18, 19</td></tr>
+<tr><td>Sample points on a spiral (golden angle)</td><td>Helmut Vogel, 1979</td><td class="n">04, 10, 11, 12, 13, 16, 17, 19</td></tr>
+<tr><td>Rooms behind flat windows (interior mapping)</td><td>Joost van Dongen, 2008 (from memory)</td><td class="n">04, 10</td></tr>
+<tr><td>Letter shapes from a distance picture, and their outline (marching squares)</td><td>Pedro Felzenszwalb and Daniel Huttenlocher; the method for the outline has no single source here</td><td class="n">16</td></tr>
+<tr><td>Ordered dot pattern for few colours (Bayer matrix, 4 x 4)</td><td>Bryce Bayer, 1973</td><td class="n">09</td></tr>
+<tr><td>Noise for landscape and rock; smooth curve through points for the automatic flight</td><td>Ken Perlin, 2002; Edwin Catmull and Raphael Rom, 1974</td><td class="n">18</td></tr>
+<tr><td>Domino wave from the energy of the leaning row, ink flow calculated on a grid, light spot (caustic) from counted light rays</td><td>General methods of physics and computer graphics; no single source was recorded</td><td class="n">14</td></tr>
+<tr><td>Light in fog, sample points, surface directions, cell patterns, cloth with distance limits, distance between two lines, noise</td><td>Henyey and Greenstein; John Halton; Christian Schueler; Steven Worley and Inigo Quilez; Thomas Jakobsen, Matthias Mueller and others; Christer Ericson; Ken Perlin</td><td class="n">11</td></tr>
+</table></div>
+
+<h2>4. Tools that made the results</h2>
+<p>These tools ran on the PC. Their code is not inside the results.</p>
+<div class="tab"><table>
+<tr><th>Tool</th><th>Licence</th><th>Use</th></tr>
+<tr><td><a href="https://esbuild.github.io">esbuild</a> 0.28.2</td><td>MIT, Evan Wallace</td><td>Packs the source files into one page. All except 02, 03, 07, 14 and 15.</td></tr>
+<tr><td><a href="https://nodejs.org">Node.js</a> 22.22.0</td><td>MIT</td><td>Runs the build, test, render and sound scripts.</td></tr>
+<tr><td><a href="https://playwright.dev">Playwright</a> 1.63.0</td><td>Apache 2.0, Microsoft</td><td>Controls hidden Chrome for tests, pictures and film frames.</td></tr>
+<tr><td><a href="https://godotengine.org">Godot Engine</a> 4.7.2</td><td>MIT, Juan Linietsky, Ariel Manzur and contributors</td><td>15: runs the walk. The program is not included; it must be installed.</td></tr>
+<tr><td><a href="https://www.blender.org">Blender</a> 5.3.0 with Cycles and OpenImageDenoise</td><td>GPL (Blender); Apache 2.0 (Cycles, OpenImageDenoise)</td><td>02, 03, 07, 14: models, light and all film frames. 03 also uses OpenVDB for fog, steam and dust. In 07, two parts inside Blender were also used: OpenVDB (Ken Museth, DreamWorks Animation, Academy Software Foundation) for the shapes of hand and clothes, and Mantaflow (Nils Thuerey, Tobias Pfaff and others) for one fluid test that is not in the film.</td></tr>
+<tr><td>Google Chrome</td><td>Google terms of service</td><td>Draws the pictures and film frames.</td></tr>
+<tr><td><a href="https://ffmpeg.org">FFmpeg</a> 7.1.1 with x264 (gyan.dev build)</td><td>GPL 3</td><td>Joins frames and sound: films 02, 03, 05, 07, 11, 12, 14, 15, 17, 19, 20.</td></tr>
+<tr><td><a href="https://www.python.org">Python</a> 3.13.5</td><td>PSF licence</td><td>House model and small helper scripts.</td></tr>
+<tr><td><a href="https://ezdxf.mozman.at">ezdxf</a> 1.4.5</td><td>MIT, Manfred Moitzi</td><td>05: writes, reads and checks the DXF file, and prepares the sheet pictures.</td></tr>
+<tr><td><a href="https://shapely.readthedocs.io">Shapely</a> 2.1.2</td><td>BSD 3-Clause</td><td>05: room, wall and overlap geometry.</td></tr>
+<tr><td><a href="https://github.com/fonttools/fonttools">fontTools</a> 4.55.3</td><td>MIT</td><td>16: prepares the font files.</td></tr>
+<tr><td><a href="https://scipy.org">SciPy</a></td><td>BSD 3-Clause</td><td>02: shapes. 03: terrain and contact lines. 07: fluid film on the cake. 14: ink flow.</td></tr>
+<tr><td><a href="https://numba.pydata.org">Numba</a>, <a href="https://opencv.org">OpenCV</a></td><td>BSD 2-Clause; Apache 2.0</td><td>03: erosion and snow sheet; reading of the sky files. OpenCV also in 02.</td></tr>
+<tr><td><a href="https://scikit-image.org">scikit-image</a></td><td>BSD 3-Clause</td><td>02: surfaces of ant, bear and shoe from distance fields.</td></tr>
+<tr><td><a href="https://numpy.org">NumPy</a> 2.2.6, <a href="https://python-pillow.org">Pillow</a> 11.0.0</td><td>BSD; MIT-CMU</td><td>Helper scripts for contact sheets, picture-jump checks and the soundtracks of some films.</td></tr>
+<tr><td>PyMuPDF</td><td>AGPL 3 or commercial</td><td>05: makes the PNG pictures of the drawing sheets, through ezdxf (<code>builds/05-house-drawings/model/readback.py:47</code>). The library is not in this project; it must be installed separately.</td></tr>
+<tr><td>matplotlib</td><td>matplotlib licence</td><td>Installed during the work on 05. No script in the project imports it.</td></tr>
+</table></div>
+<p>Text on the pages and in the films can use the Windows fonts Georgia and Segoe UI (Microsoft). The font files are not included. The title letters in 14 are shapes of the Windows font Century Gothic Bold (Monotype). Check its licence before you publish the film. In 15, titles and letters from nine Windows fonts are stored as pictures; check their licences too.</p>
+
+<h2>5. Facts from other sources</h2>
+<ul>
+<li><b>05:</b> the limits come from the 2021 residential code, read in the edition of the city of Seattle. 15 of the 94 checks are marked "verify".</li>
+<li><b>13:</b> car speeds and brake distances come from Wikipedia, autosport and Brembo data, read as search summaries.</li>
+<li><b>19:</b> the dates come from museums, agencies, journals and reference sites. The <code>REPORT.md</code> of the showcase has all links.</li>
+</ul>
+
+<h2>6. Work made for this project</h2>
+<p>Claude wrote the items below for this project. The column "Source text" counts scene, tool and build files without the libraries. It includes the short formulas of section 2 and files that one showcase reuses from another.</p>
+<div class="tab"><table>
+<tr><th>Showcase</th><th>Made for this project</th><th>Source text</th></tr>
+<tr><td>01 Ocean splitter</td><td>Water, hands, sea animals, ship, game rules, sound</td><td class="n">194 KB</td></tr>
+<tr><td>02 Ant eyes film</td><td>Ants and their walk, candy bear, grass, shoe, phone, rain, nest, light, camera, sound. Three skies, three surface textures and one leaf come from section 1. Some scripts come from 14.</td><td class="n">140 KB</td></tr>
+<tr><td>03 Giant objects film</td><td>Six giant objects, sea, snow sheet, trees, village, ice, fog, light, camera, sound. Terrain shape, some surface textures and three skies come from the data in section 1. Some scripts come from 14.</td><td class="n">185 KB</td></tr>
+<tr><td>04 Rooftop runner</td><td>City, trains, runner, level rules, signs, sound</td><td class="n">198 KB</td></tr>
+<tr><td>05 House drawings</td><td>House design, model, six sheets, 94 checks, drawing font, film, sound</td><td class="n">188 KB</td></tr>
+<tr><td>06 Black hole flight</td><td>Planet, black hole picture, ship, flight model, displays, sound</td><td class="n">175 KB</td></tr>
+<tr><td>07 Chocolate cake film</td><td>Cake, glaze and drips, hand, tools, meringue, light, camera, sound. Some scripts come from 14.</td><td class="n">94 KB</td></tr>
+<tr><td>08 Forest drive</td><td>Forest, plants, car, driving physics, weather, photo mode, sound</td><td class="n">215 KB</td></tr>
+<tr><td>09 Pixel fighters</td><td>Three fighters, animation system, scenes, effects, pixel letters, sound</td><td class="n">174 KB</td></tr>
+<tr><td>10 Giant city</td><td>City, hands, vehicles, breakage, game rules, sound</td><td class="n">224 KB</td></tr>
+<tr><td>11 Game terms film</td><td>Boss, knight, forest, fight, ten lessons with slider and texts, fog, particles, cloth, camera, sound</td><td class="n">234 KB</td></tr>
+<tr><td>12 Oak film</td><td>Tree, meadow, weather, seasons, camera, sound</td><td class="n">145 KB</td></tr>
+<tr><td>13 Street circuit simulator</td><td>Cars, physics, opponents, buildings, stands, displays, sound. The street and building outlines come from the map data.</td><td class="n">243 KB</td></tr>
+<tr><td>14 One marble film</td><td>All mechanisms, materials, domino wave, ink flow, camera, melody and sound</td><td class="n">90 KB</td></tr>
+<tr><td>15 Art history walk</td><td>Six painting styles, world, dog, gates, captions, music, film</td><td class="n">about 197 KB</td></tr>
+<tr><td>16 Skein website</td><td>Layout, thread drawing, puzzles, interaction, most texts</td><td class="n">106 KB</td></tr>
+<tr><td>17 Pirate ship</td><td>Ship, sails, ship motion, sea and sky picture, controls, film, sound</td><td class="n">151 KB</td></tr>
+<tr><td>18 Fjord jet</td><td>Landscape, jet, water, flight model, desk scene, sound</td><td class="n">150 KB</td></tr>
+<tr><td>19 Evolution film</td><td>Walking figure, 12 periods, camera, light, melody and sound</td><td class="n">200 KB</td></tr>
+<tr><td>20 Pelican film</td><td>Story, characters, drawing style, animation, music, sound</td><td class="n">180 KB</td></tr>
+</table></div>
+<p>All models, music and sounds in these 20 showcases are made by code. No model, music or sample file was downloaded. The downloads are the map and height data of 13, the height data, 8 textures and 3 skies of 03, and the 3 skies, 3 textures and 1 leaf of 02 (section 1). All other textures are made by code.</p>
+
+<h2>7. What is not original</h2>
+<ul>
+<li><b>Ideas and composition:</b> all 20 follow the scenes of the original creators.</li>
+<li><b>Text and design in 16, with thanks to <a href="https://x.com/tobiadonadon_/status/2135435197394899397">@tobiadonadon_</a>:</b> the website "Ravel" is the source of more than the idea. Three headlines are word for word from it: "It opens every way in.", "Give it a moment, or ten minutes." and "Pull any thread." The first headline "Skein thinks it through." copies its pattern, and only the name is different. The number 96, the menu words Thinking, Effort, Proof and Uses, and some short texts below the headlines are also the same or very near. The metaphor "thinking is thread", the colours and the order of the sections follow the original. The thread drawing, the code and the puzzles are made here. The page of 16 names the creator in its footer.</li>
+<li><b>Text in 06:</b> "Last Light", "One radius out", "Storm deck", "Frame cracked" and "Nox falls behind. The hole does not" are in the reference pictures.</li>
+<li><b>Title in 14:</b> the title text of the film, "One marble. A thousand miracles.", is the title of the original film.</li>
+<li><b>Text in 10 and 20:</b> the word "POLICE" (10) and the sound word "GULP" (20) are also in the reference pictures. Some shop signs in 10 have a similar style, but the names on them are invented.</li>
+<li><b>Comparison pictures:</b> the agent compared its work with pictures of the original creators. These pictures belong to the creators, so this public copy does not contain them. The links go to the original posts.</li>
+</ul>
+
+<h2>8. Limits of this page</h2>
+<ul>
+<li>The check searched the source files for known names and constants, and the work logs for web access and downloads. The logs show no download of scene or game code from another person.</li>
+<li>Claude learned from public code in its training and cannot trace each line to a source. Another short part can be near to published code without a credit here.</li>
+<li>This page is a record. It is not legal advice.</li>
+</ul>
+
+</main>
+</body>
+</html>

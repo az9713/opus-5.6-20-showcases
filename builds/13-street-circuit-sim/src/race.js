@@ -1,0 +1,70 @@
+// Race: eight cars, opponents, contacts, timing. Pure module: no three.js, thus node can test it.
+import { Car, DT, P, G } from './physics.js';
+const cl = (x, a, b) => x < a ? a : x > b ? b : x, L = P.a + P.b, HL = 2.72, HW = .98, wr = a => Math.atan2(Math.sin(a), Math.cos(a));
+// invented teams and drivers
+export const TEAMS = [
+  { t: 'Aurora Vantage', c: '#c8102e', d: 'I. Marlowe', a: 'MAR', no: 27, nat: ['#0b6e4f', '#f4f4f0', '#e0a100'] }, { t: 'Kestrel Dynamics', c: '#141d4c', d: 'T. Okabe-Lund', a: 'OKL', no: 8, nat: ['#e4e4e4', '#274690', '#e4e4e4'] },
+  { t: 'Solenne', c: '#f2790f', d: 'P. Varga-Rey', a: 'VAR', no: 14, nat: ['#7a1f3d', '#f2d024', '#7a1f3d'] }, { t: 'Nordhavn', c: '#19b5a5', d: 'E. Hollis', a: 'HOL', no: 61, nat: ['#17408b', '#f4f4f0', '#17408b'] },
+  { t: 'Cobalt Union', c: '#2f7de1', d: 'S. Aderemi', a: 'ADE', no: 33, nat: ['#128a3c', '#f4f4f0', '#128a3c'] }, { t: 'Verdant GP', c: '#0f7a4a', d: 'J. Castellane', a: 'CAS', no: 5, nat: ['#f4f4f0', '#c03030', '#2d6a4f'] },
+  { t: 'Halden Works', c: '#c9ced6', d: 'M. Ruivo', a: 'RUI', no: 72, nat: ['#c03030', '#c03030', '#f2d024'] }, { t: 'Pink Meridian', c: '#ef5da8', d: 'K. Brandt', a: 'BRA', no: 19, nat: ['#111111', '#d33a2c', '#f2c14e'] }];
+export class Race {
+  constructor(track, { player = 0, laps = 3, seed = 7, ai = false, formation = true } = {}) {
+    this.tr = track; this.laps = laps; this.t = 0; this.acc = 0; this.pi = player; this.phase = formation ? 'grid' : 'race'; this.lights = 0; this.lt = 0; this.ev = []; this.aiPlayer = ai; let r = seed; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; rnd(); rnd(); this.go = 6.0 + rnd() * 1.4; this.bestAll = Infinity; this.bestS = [Infinity, Infinity, Infinity];
+    const order = TEAMS.map((_, i) => i).filter(i => i !== player); order.push(player);
+    this.cars = TEAMS.map((t, i) => { const slot = order.indexOf(i), s = track.len - 14 - slot * 8, d = slot % 2 ? 2.1 : -2.1, p = track.at(s, d), c = new Car(); c.set(p.x, p.z, p.yaw, 0); return { i, team: t, car: c, ai: i !== player || ai, slot, skill: .935 + rnd() * .060, lap: 0, s, d, hint: Math.floor(s / track.ds) % track.n, prog: s - track.len, lane: d - track.lerp(track.O, s), lt0: 0, sec: 0, secs: [null, null, null], st: 0, last: null, best: null, done: null, stuck: 0, kerb: 0, off: 0, wrong: 0, react: .12 + rnd() * .16, contact: 0, inv: 0, spark: 0, pen: 0 }; });
+    this.locate(); this.rank();
+  }
+  get me() { return this.cars[this.pi]; }
+  locate() { for (const e of this.cars) { const q = this.tr.loc(e.car.x, e.car.z, e.hint); if (Math.abs(q.d) > 40) { const f = this.tr.loc(e.car.x, e.car.z); Object.assign(q, f); } let ds = q.s - e.s; if (ds < -this.tr.len / 2) { ds += this.tr.len; this.line(e, 1); } else if (ds > this.tr.len / 2) { ds -= this.tr.len; e.lap--; } e.prog += ds; e.s = q.s; e.d = q.d; e.hint = q.i; e.dy = wr(e.car.yaw - q.yaw); this.sector(e); } }
+  line(e) { if (this.phase !== 'race') { e.lap++; return; } e.lap++; if (e.lap > (e.top || 0)) { e.top = e.lap; if (e.lap > 1 && !e.done) { this.split(e, 2); const T = this.t - e.lt0; e.last = T; if (!e.best || T < e.best) e.best = T; this.bestAll = Math.min(this.bestAll, T); if (e.lap > this.laps) { e.done = this.t; e.fin = this.cars.filter(c => c.done).length; } } e.lt0 = this.t; e.st = this.t; e.sec = 0; e.prev = e.secs; e.secs = [null, null, null]; } }
+  split(e, k) { const T = this.t - e.st, q = T <= this.bestS[k] ? 'p' : !e.bs?.[k] || T <= e.bs[k] ? 'g' : 'y'; (e.bs ??= [])[k] = Math.min(e.bs[k] || 1e9, T); this.bestS[k] = Math.min(this.bestS[k], T); e.secs[k] = { T, q }; e.st = this.t; if (k === 2) e.lastSecs = e.secs; }
+  sector(e) { if (this.phase === 'race' && e.lap >= 1 && e.sec < 2 && e.s > this.tr.len * (e.sec + 1) / 3 && e.s < this.tr.len * (e.sec + 1) / 3 + 200) { this.split(e, e.sec); e.sec++; } }
+  rank() { this.order = [...this.cars].sort((a, b) => (a.fin || 99) - (b.fin || 99) || b.prog - a.prog); this.order.forEach((e, i) => { e.pos = i + 1; e.gap = i ? (this.order[0].prog - e.prog) / Math.max(e.car.vx, 18) : 0; }); }
+  drive(e) { // opponent controls
+    const { tr } = this, c = e.car, v = Math.max(c.vx, 1), len = tr.len, line = s => tr.lerp(tr.O, s), base = line(e.s), kNow = Math.abs(tr.lerp(tr.LK, e.s)); let vt = 1e9, want = 0, near = 1e9, lo = -99, hi = 99, by = 0;
+    // turn or brake zone in the next metres: no new overtaking there
+    let bend = 0; for (let q = 0; q < 8; q++) bend = Math.max(bend, Math.abs(tr.lerp(tr.LK, e.s + q * v * .16))); const straight = bend < .009, brakeSoon = tr.lerp(tr.V, e.s + v * 1.1) < v * .86;
+    for (const o of this.cars) if (o !== e) {
+      let gap = o.s - e.s; if (gap > len / 2) gap -= len; if (gap < -len / 2) gap += len; const oc = o.car, close = v - oc.vx, lat = o.d - e.d, slow = oc.vx < 12 && v > 14;
+      if (gap > 0 && gap < 12 + v * .9) {
+        // speed that lets this car stop its approach with 11 m/s2
+        const my = line(o.s) + e.lane, side = Math.min(Math.abs(lat), Math.abs(o.d - my)), g = gap - (straight ? 6.8 : 8.2); if (side < 2.35) vt = Math.min(vt, g > 0 ? Math.min(Math.sqrt(oc.vx * oc.vx + 14 * g), oc.vx + 1 + g * .55) : oc.vx - 1.5);
+        if (gap < near && gap < 10 + v * .45) { near = gap; const W = tr.lerp(tr.W, o.s) - 1.05, L_ = o.d - 2.7 + W, R_ = W - o.d - 2.7, faster = close > .3 || tr.lerp(tr.V, e.s) * e.skill > oc.vx + .8; if ((faster && straight && !brakeSoon || slow || gap < 6.5) && (L_ > 0 || R_ > 0)) { const kn = tr.sm(tr.K, Math.floor((e.s + 90) / tr.ds) % tr.n, 24), sd = e.side && gap < 16 ? e.side : L_ > 0 && (R_ <= 0 || (Math.abs(lat) > 1 ? lat > 0 : kn < 0)) ? -1 : 1; e.side = sd; want = o.d + sd * 2.7 - line(o.s); } }
+      }
+      // a car beside this car: keep 2.5 m between the centre lines; the car behind gives way before a turn
+      if (Math.abs(gap) < 8.5 && Math.abs(lat) > .9) { if (lat > 0) hi = Math.min(hi, o.d - 2.6); else lo = Math.max(lo, o.d + 2.6); if (gap > -1) by++; } if (gap > 0 && gap < 8 && !straight && Math.abs(lat) < 3.2) vt = Math.min(vt, oc.vx - 1.2);
+    }
+    if (by > 1 && !straight || lo > hi) vt = Math.min(vt, v - 3); // no room for three cars: this car gives way
+    if (near > 1e8) e.side = 0; e.lane += cl(want - e.lane, -.026, .026);
+    const la = 5 + v * .30, wl = tr.lerp(tr.W, e.s + la) - 1.0, tg = tr.at(e.s + la, this.keep(line(e.s + la) + e.lane, lo, hi, wl)), dx = tg.x - c.x, dz = tg.z - c.z, al = wr(Math.atan2(dz, dx) - c.yaw - Math.atan2(c.vy, Math.max(c.vx, 3)) * .6), kap = 2 * Math.sin(al) / Math.hypot(dx, dz); let st = L * kap * (1 + v * v * .00016) + (kap * v - c.r) * .05 * Math.min(1, v / 20); st += Math.atan2(c.vy, Math.max(c.vx, 6)) * .35;
+    const sm = c.smax * 1.06; st = cl(st, -sm, sm); c.steer += cl(st - c.steer, -.0125, .0125); const dev = Math.abs(e.d - base); let V = Math.min(tr.lerp(tr.V, e.s + v * .05), tr.lerp(tr.V, e.s + v * .16 + 2)) * e.skill * (1 - Math.min(.20, .05 * Math.max(0, dev - .8) * (bend > .008 ? 1 : 0))); const D = c.dmg; V *= 1 - .18 * D.fw - .2 * D.rw - .25 * Math.max(...D.sus); V = Math.max(Math.min(V, vt), 1.5); if (e.done) V = Math.min(V, 42);
+    const er = V - v; if (er > -.4) { c.thr = cl(.35 + er * .55, 0, 1); c.brk = 0; } else { c.thr = 0; c.brk = cl(-er * .19, 0, 1); } c.thr *= 1 - cl((Math.max(Math.abs(c.sy[2]), Math.abs(c.sy[3])) - .95) * 2, 0, .95); c.drsOn = v > 60 && Math.abs(tr.lerp(tr.LK, e.s + 40)) < .0018 && c.thr > .9; c.boost = c.bat > .5 && c.thr > .95;
+    e.stuck = this.phase === 'race' && (c.v < 3 || Math.abs(e.dy || 0) > 1.1) ? e.stuck + 1 / 120 : 0; if (e.stuck > 2 || (D.off.some(o => o) || D.fw >= 1 || D.rw >= 1 || Math.max(...D.sus) > .7) && c.v < 45 && (e.limp = (e.limp || 0) + 1 / 120) > 3) { e.limp = 0; this.reset(e); }
+  }
+  keep(d, lo, hi, w) { return cl(lo > hi ? (lo + hi) / 2 : cl(d, lo, hi), -w, w); }
+  reset(e) { let s = e.s; for (let k = 0; k < 12; k++) { if (!this.cars.some(o => o !== e && Math.abs(((o.s - s + this.tr.len * 1.5) % this.tr.len) - this.tr.len / 2) < 9)) break; s -= 5; } const q = this.tr.at(s, this.tr.lerp(this.tr.O, s)); e.car.set(q.x, q.z, q.yaw, 8); e.car.steer = 0; e.stuck = 0; e.inv = 2.5; e.lane = 0; const D = e.car.dmg; D.off = [0, 0, 0, 0]; D.sus = D.sus.map(s => Math.min(s, .35)); if (D.fw >= 1) D.fw = .4; if (D.rw >= 1) D.rw = .4; e.repaired = true; this.ev.push({ k: 'reset', e }); }
+  impulse(e, wx, wz, nx, nz, J) { const c = e.car, C = Math.cos(c.yaw), S = Math.sin(c.yaw), fx = nx * C + nz * S, fy = -nx * S + nz * C, rx = wx - c.x, rz = wz - c.z, lx = rx * C + rz * S, ly = -rx * S + rz * C; c.vx += J * fx / P.m; c.vy += J * fy / P.m; c.r += J * (lx * fy - ly * fx) / P.Iz * .8; return [lx, ly]; }
+  pv(e, wx, wz) { const c = e.car, C = Math.cos(c.yaw), S = Math.sin(c.yaw), rx = wx - c.x, rz = wz - c.z; return [c.vx * C - c.vy * S - c.r * rz, c.vx * S + c.vy * C + c.r * rx]; }
+  damage(e, vn, wx, wz, lx, ly) { const E = .5 * P.m * .5 * vn * vn; if (e.inv > 0) return; for (const p of e.car.hit(E, lx, ly)) this.ev.push({ k: 'part', p, e, v: vn }); if (vn > 1.2) { e.contact = Math.min(1, vn / 12); this.ev.push({ k: 'hit', e, x: wx, z: wz, v: vn }); } }
+  contacts() {
+    const { tr, cars } = this;
+    for (const e of cars) { const c = e.car, C = Math.cos(c.yaw), S = Math.sin(c.yaw); e.inv = Math.max(0, e.inv - 1 / 120); e.contact *= .94; let bl = tr.lerp(tr.BL, e.s), br = tr.lerp(tr.BR, e.s); if (Math.abs(e.d) + 3 < Math.min(bl, br)) continue; const nx = -tr.lerp(tr.TZ, e.s), nz = tr.lerp(tr.TX, e.s);
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const lx = sx * HL, ly = sy * (sx > 0 ? HW : HW - .04), wx = c.x + C * lx - S * ly, wz = c.z + S * lx + C * ly, q = tr.loc(wx, wz, e.hint), lim = q.d > 0 ? tr.BR[q.i] : tr.BL[q.i], pen = Math.abs(q.d) - lim; if (pen <= 0) continue; const sg = q.d > 0 ? -1 : 1, Nx = -tr.TZ[q.i] * sg, Nz = tr.TX[q.i] * sg, [ux, uz] = this.pv(e, wx, wz), vn = -(ux * Nx + uz * Nz); c.x += Nx * pen * .6; c.z += Nz * pen * .6;
+        if (vn > 0) { const kx = Nx * C + Nz * S, ky = -Nx * S + Nz * C, k = 1 / P.m + (lx * ky - ly * kx) ** 2 / P.Iz * .8, J = vn * 1.22 / k; this.impulse(e, wx, wz, Nx, Nz, J); const tv = ux * -Nz + uz * Nx; this.impulse(e, wx, wz, Nz * Math.sign(tv), -Nx * Math.sign(tv), Math.min(J * .22, Math.abs(tv) * 60)); this.damage(e, vn, wx, wz, lx, ly); e.scrape = Math.min(1, Math.abs(tv) / 30); } } }
+    for (let a = 0; a < cars.length; a++) for (let b = a + 1; b < cars.length; b++) { const A = cars[a], B = cars[b], p = A.car, q = B.car, dx = q.x - p.x, dz = q.z - p.z; if (dx * dx + dz * dz > 36) continue; const ax = [[Math.cos(p.yaw), Math.sin(p.yaw)], [-Math.sin(p.yaw), Math.cos(p.yaw)], [Math.cos(q.yaw), Math.sin(q.yaw)], [-Math.sin(q.yaw), Math.cos(q.yaw)]], ex = (u, i) => (i ? HL * Math.abs(u[0] * ax[2][0] + u[1] * ax[2][1]) + HW * Math.abs(u[0] * ax[3][0] + u[1] * ax[3][1]) : HL * Math.abs(u[0] * ax[0][0] + u[1] * ax[0][1]) + HW * Math.abs(u[0] * ax[1][0] + u[1] * ax[1][1])); let m = 1e9, N = null; for (const u of ax) { const d = dx * u[0] + dz * u[1], o = ex(u, 0) + ex(u, 1) - Math.abs(d); if (o <= 0) { m = -1; break; } if (o < m) { m = o; N = [u[0] * Math.sign(d), u[1] * Math.sign(d)]; } } if (m <= 0) continue;
+      // contact point: the corner of one car that lies deepest in the other
+      let bx = 0, bz = 0, w = 0; for (const [o, r, sg] of [[p, q, 1], [q, p, -1]]) for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const x = o.x + Math.cos(o.yaw) * HL * sx - Math.sin(o.yaw) * HW * sy, z = o.z + Math.sin(o.yaw) * HL * sx + Math.cos(o.yaw) * HW * sy, X = (x - r.x) * Math.cos(r.yaw) + (z - r.z) * Math.sin(r.yaw), Y = -(x - r.x) * Math.sin(r.yaw) + (z - r.z) * Math.cos(r.yaw); if (Math.abs(X) < HL + .02 && Math.abs(Y) < HW + .02) { bx += x; bz += z; w++; } } if (!w) { bx = (p.x + q.x) / 2; bz = (p.z + q.z) / 2; w = 1; } bx /= w; bz /= w;
+      p.x -= N[0] * m * .5; p.z -= N[1] * m * .5; q.x += N[0] * m * .5; q.z += N[1] * m * .5; const u = this.pv(A, bx, bz), v = this.pv(B, bx, bz), vn = (u[0] - v[0]) * N[0] + (u[1] - v[1]) * N[1]; if (vn > 0) { const J = vn * 1.15 * P.m / 2.6; const la = this.impulse(A, bx, bz, -N[0], -N[1], J), lb = this.impulse(B, bx, bz, N[0], N[1], J); this.damage(A, vn * .8, bx, bz, ...la); this.damage(B, vn * .8, bx, bz, ...lb); } }
+  }
+  tick() { // 120 Hz
+    this.locate(); const { tr, cars } = this;
+    for (const e of cars) { const c = e.car, w = tr.lerp(tr.W, e.s), a = Math.abs(e.d), k = Math.abs(tr.sm(tr.K, e.hint, 6)) > .006; c.grade = tr.lerp(tr.GR, e.s) * Math.cos(e.dy || 0); c.bank = -tr.lerp(tr.GR, e.s) * Math.sin(e.dy || 0); e.kerb = k && a + .8 > w && a < w + 1.1 ? 1 : 0; e.off = a > w + .9 ? 1 : 0; for (let i = 0; i < 4; i++) { const o = e.d + (i % 2 ? .8 : -.8), x = Math.abs(o); c.mug[i] = x > w ? (k && x < w + 1 ? .93 : .84) : Math.abs(o - tr.lerp(tr.O, e.s)) > 3.2 ? .97 : 1; }
+      let tow = 0; for (const o of cars) if (o !== e) { let g = o.prog - e.prog; g = ((g % tr.len) + tr.len) % tr.len; if (g > 4 && g < 60) tow = Math.max(tow, (1 - (g - 4) / 56) * cl(1.4 - Math.abs(o.d - e.d) / 1.6, 0, 1)); } c.tow += (cl(tow, 0, 1) - c.tow) * .04;
+      if (e.ai) { if (this.phase === 'race' && this.t > e.react) this.drive(e); else { c.thr = this.phase === 'race' ? 0 : .5 * +(this.lights > 0); c.brk = 1; } } }
+    this.contacts(); this.rank();
+  }
+  update(dt, input) {
+    this.acc += Math.min(dt, .1); let k = this.k || 0; while (this.acc >= DT) { this.acc -= DT; if (k++ % 4 === 0) { if (this.phase === 'grid') { this.lt += 4 * DT; const l = Math.min(5, Math.floor(this.lt - .6)); if (l > this.lights) { this.lights = l; this.ev.push({ k: 'light', n: l }); } if (this.lt > this.go) { this.phase = 'race'; this.lights = 0; this.ev.push({ k: 'go' }); } } if (input) input(4 * DT); this.tick(); }
+      const hold = this.phase === 'grid'; for (const e of this.cars) { if (hold) { e.car.rpm = 4200 + 6800 * (e.ai ? (this.lights > 0 ? .75 + .1 * Math.sin(this.lt * 9 + e.i) : .1) : e.car.thr) * .9; } else e.car.step(DT); } if (this.phase === 'race') this.t += DT; } this.k = k;
+  }
+}

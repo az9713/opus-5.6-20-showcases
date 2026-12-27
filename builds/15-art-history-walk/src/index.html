@@ -1,0 +1,31 @@
+<!doctype html><!-- This page contains three.js r188 (https://threejs.org), changed only by the packing tool.
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+Other credits: attributions.html in the project folder. --><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>A Walk Through Art History</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#14110d;color:#f1e8d6;font:16px/1.5 Georgia,"Times New Roman",serif}canvas{display:block;width:100vw;height:100vh;touch-action:none}
+.film>:not(canvas){display:none}.film canvas{object-fit:contain}#load{position:fixed;inset:0;display:grid;place-content:center;gap:14px;font-size:20px;text-align:center}#load div{width:300px;height:4px;background:#3a3227;position:relative}#load div::after{content:attr(data-t);position:absolute;top:14px;left:0;right:0;font-size:15px;color:#b5a88e}#bar{display:block;height:100%;width:0;background:#e2b25a}
+#panel{position:fixed;left:6vw;top:50%;transform:translateY(-50%);max-width:410px;padding:28px 34px 30px;background:rgba(20,17,13,.90);border-radius:4px;visibility:hidden}[data-mode=start] #panel,[data-mode=pause] #panel{visibility:visible}#panel h1{margin:0 0 6px;font-weight:400;font-size:38px;line-height:1.1;color:#fff3d6}#panel p{margin:0 0 16px;color:#cbbfa8}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0 0 22px}dt{color:#e2b25a}dd{margin:0}button{font:inherit;color:#fff3d6;background:rgba(20,17,13,.8);border:1px solid #7d6a45;border-radius:3px;padding:8px 18px;cursor:pointer}button:hover{background:#332a1c}button:focus-visible{outline:2px solid #fff3d6;outline-offset:2px}#go{background:#e2b25a;color:#14110d;font-size:19px;padding:10px 28px}#go:hover{background:#f3cd84}
+#menu{position:fixed;right:20px;top:18px;visibility:hidden}[data-mode=play] #menu{visibility:visible}#msg{position:fixed;left:50%;top:22px;transform:translateX(-50%);padding:6px 18px;background:rgba(20,17,13,.85);border-radius:3px;opacity:0;transition:opacity .35s}#msg.on{opacity:1}</style></head><body><div id="load">The painters mix their colours<div><i id="bar"></i></div></div>
+<div id="msg" role="status"></div><button id="menu" type="button">Menu (M)</button>
+<div id="panel" role="dialog" aria-label="Menu"><h1>A Walk Through Art History</h1><p>One path, one house, one dog, six styles. Walk through each gate.</p><dl><dt>W, S</dt><dd>walk forward, back (or arrow keys)</dd><dt>A, D</dt><dd>step to the left, to the right</dd><dt>Shift</dt><dd>run</dd><dt>Mouse</dt><dd>drag to look around</dd><dt>F</dt><dd>call the dog</dd><dt>C</dt><dd>automatic walk on or off</dd><dt>1 to 6</dt><dd>go to a style</dd><dt>H, N</dt><dd>titles, music on or off</dd><dt>Q</dt><dd>high or low picture quality</dd><dt>M or Esc</dt><dd>open or close this menu</dd></dl><button id="go" type="button">Start the walk</button></div>
+<script>/*BUNDLE*/</script></body></html>

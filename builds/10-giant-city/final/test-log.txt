@@ -1,0 +1,25 @@
+PASS  start screen  
+PASS  Start button  play
+PASS  key KeyW  -14.1 m
+PASS  key KeyS  13.2 m
+PASS  key KeyA  -7.5 m
+PASS  key KeyD  7.5 m
+PASS  mouse look  ["-0.228","-0.114"]
+PASS  Space: stamp  {"stamps":1,"damage":19.799999999999997}
+PASS  LMB: punch through the glass  {"damage":11,"pieces":193}
+PASS  RMB: punch with the second hand  {"damage":6,"pieces":239}
+PASS  LMB: grab a vehicle  [null,"taxi"]
+PASS  release: throw, impact, explosion  {"thrown":1,"booms":4,"fires":4}
+PASS  catch a helicopter (left button)  [null,"heli"]
+PASS  catch a helicopter (right button)  ["heli",null]
+PASS  more helicopters when damage rises  {"damage":129,"wanted":3,"now":3}
+PASS  sound signal is present  highest level 0.1026
+PASS  L: low and high quality  [1.25,0.66,1.15]
+PASS  Escape: pause and continue  ["pause","play"]
+PASS  KeyM: pause and continue  ["pause","play"]
+PASS  Continue button  
+PASS  at most 400 active pieces  {"max":190,"bodies":691,"particles":743}
+PASS  no NaN  
+PASS  same city on a second load  18602827
+PASS  no console error  []
+24 of 24 passed

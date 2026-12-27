@@ -1,0 +1,96 @@
+PASS | Conditioned area, exterior face | 4698 sf | limit: 4,600 sf +/- 3% | program
+PASS | Bedrooms / full baths / garage doors | 4 bedrooms, 3 full baths + powder, 3 car places | limit: 4 bedrooms, 3 cars | program
+PASS | Room areas against the program | largest difference 6% (MUDROOM) | limit: 12% | program
+PASS | Bubble plan: each planned connection has a door or an open side | all connected | limit: all | program
+PASS | Exterior wall loop closed, floor 1 | Polygon, 1 inner ring, area error 0.00 sq in | limit: 1 closed ring | no IRC section (geometry)
+PASS | Exterior wall loop closed, floor 2 | Polygon, 1 inner ring, area error 0.00 sq in | limit: 1 closed ring | no IRC section (geometry)
+PASS | Each room is a closed polygon, no unnamed space | 42 rooms, 0 open, 0 unnamed | limit: 0 / 0 | no IRC section (geometry)
+PASS | Each opening is in a wall | 59 openings, 0 without wall [] | limit: 0 | no IRC section (geometry)
+PASS | Openings in one wall do not touch | smallest gap 7.2 in | limit: 6 in (design rule) | no IRC section (geometry)
+PASS | No cross wall ends in an opening | none | limit: 0 | no IRC section (geometry)
+PASS | Door swings do not hit other doors | 26 leaves | limit: 0 | no IRC section (geometry)
+PASS | Door swings do not hit fixtures or furniture | 72 items | limit: 0 | no IRC section (geometry)
+PASS | Door swings do not hit the stair | none | limit: 0 | no IRC section (geometry)
+PASS | Door swings do not hit walls | none | limit: 0 | no IRC section (geometry)
+PASS | Fixtures and furniture are not in walls | none | limit: 0 | no IRC section (geometry)
+PASS | Fixtures and furniture do not overlap | none | limit: 0 | no IRC section (geometry)
+PASS | Egress door 101: clear width of one leaf | 34 in, height 94 in, side-hinged | limit: 32 in x 78 in | R311.2
+PASS | Egress door 101: drop to the porch | 2 in, door swings in; porch 72 in deep | limit: 7 3/4 in, 36 in deep | R311.3, R311.3.1
+PASS | Other exterior doors: drop to the landing | patio and laundry 5 in, porch 2 in, garage 2 in | limit: 7 3/4 in | R311.3.2
+PASS | Garage door to the house: step | 2 risers of 7 in, door swings into the house | limit: max. 2 risers without a landing | R311.3.2 exception
+PASS | Garage openings to the house | door 118 to MUDROOM, 20-MIN, SELF-CLOSING, SELF-LATCHING | limit: not to a bedroom; 1 3/8 in solid or 20-min | R302.5.1
+PASS | PRIMARY BATH: tub, free floor 30 x 21 in in front | free | limit: 30 x 21 in (design rule) | no IRC section (geometry)
+PASS | PRIMARY BATH: shower 72 x 54 in, 24 in in front of the opening | free | limit: 30 x 30 in / 24 in | Figure R307.1
+PASS | PRIMARY BATH: lavatory, 21 in in front | free | limit: 21 in | Figure R307.1
+PASS | W.C.: toilet, 15 in to each side, 21 in in front | free | limit: 15 in / 21 in | Figure R307.1
+PASS | POWDER: toilet, 15 in to each side, 21 in in front | free | limit: 15 in / 21 in | Figure R307.1
+PASS | POWDER: lavatory, 21 in in front | free | limit: 21 in | Figure R307.1
+PASS | BATH 2: tub, free floor 30 x 21 in in front | free | limit: 30 x 21 in (design rule) | no IRC section (geometry)
+PASS | BATH 2: toilet, 15 in to each side, 21 in in front | free | limit: 15 in / 21 in | Figure R307.1
+PASS | BATH 2: lavatory, 21 in in front | free | limit: 21 in | Figure R307.1
+PASS | BATH 3: tub, free floor 30 x 21 in in front | free | limit: 30 x 21 in (design rule) | no IRC section (geometry)
+PASS | BATH 3: toilet, 15 in to each side, 21 in in front | free | limit: 15 in / 21 in | Figure R307.1
+PASS | BATH 3: lavatory, 21 in in front | free | limit: 21 in | Figure R307.1
+PASS | PASSAGE: hall width | 55.5 in | limit: 36 in | R311.6
+PASS | GALLERY: hall width | 87.7 in | limit: 36 in | R311.6
+PASS | SERVERY: hall width | 60.1 in | limit: 36 in | R311.6
+PASS | VESTIBULE: hall width | 50.6 in | limit: 36 in | R311.6
+PASS | UPPER HALL: hall width | 87.7 in | limit: 36 in | R311.6
+PASS | EAST HALL: hall width | 52.9 in | limit: 36 in | R311.6
+PASS | STUDY: area and smallest side | 209 sf, 168 in | limit: 70 sf, 84 in | R304.1, R304.2
+PASS | GREAT ROOM: area and smallest side | 336 sf, 196 in | limit: 70 sf, 84 in | R304.1, R304.2
+PASS | BREAKFAST: area and smallest side | 198 sf, 144 in | limit: 70 sf, 84 in | R304.1, R304.2
+PASS | DINING ROOM: area and smallest side | 211 sf, 168 in | limit: 70 sf, 84 in | R304.1, R304.2
+PASS | PRIMARY BEDROOM: area and smallest side | 331 sf, 196 in | limit: 70 sf, 84 in | R304.1, R304.2
+PASS | BEDROOM 2: area and smallest side | 192 sf, 163 in | limit: 70 sf, 84 in | R304.1, R304.2
+PASS | BEDROOM 3: area and smallest side | 189 sf, 148 in | limit: 70 sf, 84 in | R304.1, R304.2
+PASS | LOFT: area and smallest side | 195 sf, 142 in | limit: 70 sf, 84 in | R304.1, R304.2
+PASS | BEDROOM 4: area and smallest side | 241 sf, 165 in | limit: 70 sf, 84 in | R304.1, R304.2
+PASS | Ceiling height | 120 in and 108 in | limit: 84 in | R305.1
+PASS | GREAT ROOM + BREAKFAST + KITCHEN: glass and openable area | 24.9% and 11.1% of 804 sf | limit: 8% and 4% | R303.1 (R303.2 for the open group), verify
+PASS | STUDY: glass and openable area | 25.4% and 17.4% of 209 sf | limit: 8% and 4% | R303.1 (R303.2 for the open group), verify
+PASS | DINING ROOM: glass and openable area | 19.3% and 11.9% of 211 sf | limit: 8% and 4% | R303.1 (R303.2 for the open group), verify
+PASS | PRIMARY BEDROOM: glass and openable area | 22.9% and 13.6% of 331 sf | limit: 8% and 4% | R303.1 (R303.2 for the open group), verify
+PASS | BEDROOM 2: glass and openable area | 19.3% and 17.6% of 192 sf | limit: 8% and 4% | R303.1 (R303.2 for the open group), verify
+PASS | BEDROOM 3: glass and openable area | 13.0% and 11.9% of 189 sf | limit: 8% and 4% | R303.1 (R303.2 for the open group), verify
+PASS | LOFT: glass and openable area | 12.6% and 11.5% of 195 sf | limit: 8% and 4% | R303.1 (R303.2 for the open group), verify
+PASS | BEDROOM 4: glass and openable area | 10.2% and 9.3% of 241 sf | limit: 8% and 4% | R303.1 (R303.2 for the open group), verify
+PASS | PRIMARY BEDROOM: escape window | type J: 11.2 sf, 30 x 54 in, bottom 39 in | limit: 5.7 sf, 20 x 24 in, 44 in; clear opening: verify with the maker | R310.2.1, R310.2.2, R310.2.3
+PASS | BEDROOM 2: escape window | type C: 11.2 sf, 30 x 54 in, bottom 27 in | limit: 5.7 sf, 20 x 24 in, 44 in; clear opening: verify with the maker | R310.2.1, R310.2.2, R310.2.3
+PASS | BEDROOM 3: escape window | type B: 11.2 sf, 30 x 54 in, bottom 27 in | limit: 5.7 sf, 20 x 24 in, 44 in; clear opening: verify with the maker | R310.2.1, R310.2.2, R310.2.3
+PASS | BEDROOM 4: escape window | type B: 11.2 sf, 30 x 54 in, bottom 27 in | limit: 5.7 sf, 20 x 24 in, 44 in; clear opening: verify with the maker | R310.2.1, R310.2.2, R310.2.3
+PASS | Second floor windows: bottom of the clear opening | 27 in | limit: 24 in | R312.2.1
+PASS | Windows next to doors are tempered | no plain window less than 24 in from a door | limit: 24 in / 60 in | R308.4.2
+PASS | Stair riser | 7.556 in, 18 equal risers | limit: 7 3/4 in | R311.7.5.1
+PASS | Stair tread | 10.5 in | limit: 10 in | R311.7.5.2
+PASS | Stair width | 43.4 in | limit: 36 in | R311.7.1
+PASS | Stair rise between landings | 68 in | limit: 151 in | R311.7.3
+PASS | Stair landing depth | 48 in deep, 91 in wide | limit: 36 in | R311.7.6
+PASS | Stair headroom | 108 in above both flights and the landing (the well is open to the ceiling of floor 2) | limit: 80 in | R311.7.2
+PASS | Clear floor at the stair, bottom and top | 88 in and 88 in | limit: 36 in | R311.7.6
+PASS | Handrail height | 36 in on the wall side (note on A-102) | limit: 34 to 38 in | R311.7.8.1
+PASS | Guards: height and opening | 38 in high, 3.90 in between balusters | limit: 36 in, less than 4 in | R312.1.2 (verify), R312.1.3
+PASS | Roof slope for shingles | smallest 3:12; less than 4:12 has double underlayment (note on A-103) | limit: 2:12 | R905.2.2
+PASS | Roof drains: main | 19218 points, 0 without a free path | limit: 0 | no IRC section (geometry)
+PASS | Roof drains: primary wing | 8328 points, 0 without a free path | limit: 0 | no IRC section (geometry)
+PASS | Roof drains: service and garage | 9294 points, 0 without a free path | limit: 0 | no IRC section (geometry)
+PASS | Roof drains: garage bay 3 | 3234 points, 0 without a free path | limit: 0 | no IRC section (geometry)
+PASS | Roof drains: front porch | 1370 points, 0 without a free path | limit: 0 | no IRC section (geometry)
+PASS | Roof drains: rear porch | 3162 points, 0 without a free path | limit: 0 | no IRC section (geometry)
+PASS | Lower roofs stay below the windows of floor 2 | none covered | limit: sill - 3 in | no IRC section (geometry)
+PASS | Chimney height | 30 in above the roof inside 10 ft, 86 in above the roof at the chimney | limit: 24 in / 36 in | R1003.9
+PASS | Hearth extension | 20 in front, 15 in at each side | limit: 20 in / 12 in (opening 6 sf or more) | R1001.10
+PASS | Foundation above grade / footing depth | 8 in / 38 in | limit: 6 in / 12 in; frost depth: verify | R404.1.6, R403.1.4
+PASS | Smoke alarms in each bedroom, outside bedrooms, on each floor | 7 alarms | limit: each place | R314.3 (verify)
+PASS | DXF audit | 0 errors, 0 fixes, 7546 entities | limit: 0 | ezdxf
+PASS | Six sheets, units inches, 1:48 viewports | ['A-101', 'A-102', 'A-103', 'A-201', 'A-202', 'A-301'] | limit: 6 | prompt
+PASS | Real dimensions, blocks, hatches | {'LWPOLYLINE': 5869, 'HATCH': 168, 'ARC': 26, 'INSERT': 246, 'TEXT': 862, 'DIMENSION': 203, 'LINE': 127, 'CIRCLE': 45} | limit: - | prompt
+PASS | Concept note on each sheet | 6 title blocks | limit: 6 | prompt
+PASS | Door tags on the plans = door schedule = model | 35 tags, 35 rows, 35 doors, sizes equal | limit: equal | no IRC section (geometry)
+PASS | Window tags on the plans = window schedule | {'A': 2, 'C': 6, 'E': 1, 'D': 1, 'J': 1, 'G': 1, 'H': 4, 'B': 5, 'F': 3} | limit: equal | no IRC section (geometry)
+PASS | Each window tag on a plan has the same tag inside the same opening on an elevation | 24 of 24 agree, 24 on the elevations [] | limit: all | no IRC section (geometry)
+PASS | Dimension text = measured length | 203 dimensions [] | limit: all | no IRC section (geometry)
+PASS | Text does not overlap text | 0 pairs on 6 sheets | limit: 0 | no IRC section (geometry)
+PASS | All text is inside the sheet frame | 1266 texts | limit: 0 | no IRC section (geometry)
+
+94 of 94 checks pass

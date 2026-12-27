@@ -1,0 +1,14 @@
+"""0-5 s: the ant wakes in a nest of fibres. Macro close-up of the face."""
+from kit import *; import a_ant,a_nest as ne,a_stones as st,a_bear as be,a_plants as pl
+def build():
+    f=frames('1'); n=len(f); f0=f[0]; t=(f-f0)/30.; haze((.030,.014,.006),(0,0,0),(0,1,0),.012,4.,0.); w=world((.05,.028,.014),strength=1.); rs=np.random.RandomState(3)
+    _,fl=ne.tunnel('nest',lambda y:(0*y,5.4+0*y),8.5,-14,26,st.soil_mat(.75),180,150,.62,4,stones=700,rock=st.rock_mat('soilrock',soil=1.)); z0=float(fl(np.array(0.),np.array(.2))); S=lambda p:(np.c_[p[:,:2],0*p[:,0]+z0],np.tile((0,0,1.),(len(p),1)))
+    w_=sm(t,.7,2.6); tw=.9*np.exp(-((t-1.0)/.12)**2)+.7*np.exp(-((t-1.35)/.10)**2); hp=44-30*w_+3*np.sin(t*1.9)*w_-2.2*tw; mo=.10+.55*np.exp(-((t-3.0)/.33)**2)+.22*np.exp(-((t-3.75)/.18)**2); wv=w_[:,None]; hb=2.05+.95*w_
+    a=a_ant.Ant('hero',np.zeros((n,3))+np.array((0,.2,0)),S,f0,H=(0,-1,0),head=(5*np.sin(t*1.1)*w_,hp),mand=mo,feel=.10+.75*w_,seed=2,still=True,hb=hb,body=(0,-6-8*w_),reach=.80,sdir=np.array((.75,.80,-.25))*(1-wv)+np.array((.42,.62,.95))*wv,fdir=np.array((.35,-.25,-1.))*(1-wv)+np.array((.62,.36,-.92))*wv)
+    B=[((-15,2.5,4.4),(-3.6,-.6,4.9),.85),((-14,1,2.2),(-3.4,-1.8,2.9),.75),((-13,-1,.6),(-3.2,-2.6,1.2),.7),((-14,4,6.6),(-2.8,2.0,6.9),.8),((14,2,2.6),(3.5,-1.0,3.1),.8),((15,1,5.),(4.0,.8,4.7),.9),((13,-1,.9),(3.3,-2.4,1.6),.65),((14,5,7.6),(2.8,3.4,6.6),.9),((-10,7,8.6),(2,5,8.1),1.),((12,-3,-.2),(4.,-3.4,.5),.6),((-12,-3.5,-.3),(-3.9,-3.9,.3),.6)]
+    for i,(p,q,r) in enumerate(B): ne.bundle(f'b{i}',np.array(p)*(1.1,1,1),np.array(q)*(1.38,1,1)+(0,1.2,0),r,i,85)
+    ne.threads('thr',(-10,6.,.5),(10,11,9),150,3,(4,11)); ne.threads('thr2',(6.5,-1,.2),(10,5,6),18,5,(3,8)); ne.threads('thr3',(-10,-1,.2),(-6.5,5,6),18,6,(3,8))
+    ne.grub('gr1',(-3.35,1.7,1.35),(1.4,.3,-.5),1.05,f,f0,1); ne.grub('gr2',(-5.0,3.2,1.8),(1.6,-.6,.4),1.1,f,f0,2); ne.cocoon('co',(4.6,4.4,2.6),(.3,.9,.2),1.7); ne.cocoon('co',(-2.6,6.4,2.2),(1.3,.3,.6),1.6); be.chunk(1,be.gummy('glow',.7,.15),.95,loc=(2.55,1.9,1.05),rot=(.3,.5,.2)); point('red',(2.4,.6,1.4),10,.5,(1,.05,.02))
+    k=.10+.90*sm(t,.2,2.2); key=area('key',(-7,-6.5,10),(0,-1,3),(3.4,3.4),1,(1,.80,.58)); bake(key.data,'energy',1500*k,f0); rim=area('rim',(3.5,7,9.3),(0,0,3.5),(4,2),1,(1,.74,.50)); bake(rim.data,'energy',2500*k,f0); r2=area('rim2',(-7.5,4.5,5.5),(0,0,3.),(1.5,4),1,(1,.74,.50)); bake(r2.data,'energy',600*k,f0); area('eye',(7.5,-7,5.5),(0,-1,3),(1.6,3.2),380,(1,.92,.82))
+    hc=a.hp.copy(); hc=np.stack([np.convolve(np.pad(hc[:,i],12,'edge'),np.ones(25)/25,'valid') for i in range(3)],1); d=17.2-3.6*sm(t,0,5.4); cp=np.c_[-1.1+1.0*sm(t,0,5),-d,2.5+.35*sm(t,0,5)]+wob(f,2,.035,1.); tg=hc+np.c_[0*t,0*t,-.45-.25*w_]; fo=a.hp+np.einsum('nij,j->ni',a.Rh,np.array((.75,0,.0))); camera(cp,tg,55,fo,.20,f0)
+    pl.dust('air',(-5,-9,0),(5,3,7),260,3,(.008,.028),drift=(.05,.02,.06),glow=.35,col=(1,.62,.3))

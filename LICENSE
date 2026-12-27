@@ -1,0 +1,41 @@
+MIT License
+
+Copyright (c) 2026 az9713
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------
+This licence covers the work that was made for this project. It does not cover
+the parts below, which keep their own licences. The page attributions.html has
+the full list.
+
+- three.js r188, inside the built index.html pages: MIT, three.js authors.
+- Bricolage Grotesque, in builds/16-thread-website: SIL Open Font License 1.1.
+- Street and building map in builds/13-street-circuit-sim (data/ and
+  index.html): (c) OpenStreetMap contributors, Open Database License.
+- Ground heights in builds/13-street-circuit-sim: Terrain Tiles (Mapzen);
+  sources: see attributions.html.
+- Title letters in film 14 and letters in builds/15-art-history-walk are
+  pictures or shapes of installed Windows fonts. Check the font licence before
+  a commercial use.
+- Three headlines and the design idea of builds/16-thread-website come from the
+  website "Ravel" by @tobiadonadon_. They are not under this licence.
+- The title of film 14 is the title of the original film.
+- The ideas and the scenes of the 20 showcases belong to the original creators
+  who are named in README.md. This project has no connection to them.

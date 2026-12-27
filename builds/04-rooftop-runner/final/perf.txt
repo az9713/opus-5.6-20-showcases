@@ -1,0 +1,21 @@
+ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)
+high automatic scale brick: 56.2 fps, 95 % of the frames below 21.8 ms, scale 0.93, 35 calls, 609725 triangles
+high automatic scale tunnel: 81.7 fps, 95 % of the frames below 16.6 ms, scale 1.10, 33 calls, 422765 triangles
+high automatic scale bridge: 54.4 fps, 95 % of the frames below 22.3 ms, scale 0.96, 48 calls, 678125 triangles
+high automatic scale avenue: 60.1 fps, 95 % of the frames below 21.8 ms, scale 0.89, 54 calls, 1078921 triangles
+high automatic scale square: 61.5 fps, 95 % of the frames below 21.5 ms, scale 0.89, 48 calls, 819109 triangles
+high fixed scale brick: 50.9 fps, 95 % of the frames below 22.7 ms, scale 1.00, 34 calls, 574701 triangles
+high fixed scale tunnel: 87.3 fps, 95 % of the frames below 14.3 ms, scale 1.00, 33 calls, 423245 triangles
+high fixed scale bridge: 55.7 fps, 95 % of the frames below 22.2 ms, scale 1.00, 48 calls, 680233 triangles
+high fixed scale avenue: 51.5 fps, 95 % of the frames below 21.6 ms, scale 1.00, 54 calls, 1059563 triangles
+high fixed scale square: 51.4 fps, 95 % of the frames below 22.4 ms, scale 1.00, 47 calls, 804827 triangles
+low automatic scale brick: 91.3 fps, 95 % of the frames below 14.2 ms, scale 0.70, 35 calls, 620585 triangles
+low automatic scale tunnel: 144.0 fps, 95 % of the frames below 7.3 ms, scale 0.70, 32 calls, 402029 triangles
+low automatic scale bridge: 100.8 fps, 95 % of the frames below 14.5 ms, scale 0.70, 47 calls, 627773 triangles
+low automatic scale avenue: 89.6 fps, 95 % of the frames below 14.2 ms, scale 0.70, 55 calls, 1092939 triangles
+low automatic scale square: 94.2 fps, 95 % of the frames below 14.4 ms, scale 0.70, 48 calls, 843821 triangles
+low fixed scale brick: 105.7 fps, 95 % of the frames below 14.2 ms, scale 0.62, 36 calls, 653553 triangles
+low fixed scale tunnel: 144.1 fps, 95 % of the frames below 7.2 ms, scale 0.62, 32 calls, 402029 triangles
+low fixed scale bridge: 116.7 fps, 95 % of the frames below 14.2 ms, scale 0.62, 47 calls, 621195 triangles
+low fixed scale avenue: 103.2 fps, 95 % of the frames below 14.0 ms, scale 0.62, 55 calls, 1099489 triangles
+low fixed scale square: 109.4 fps, 95 % of the frames below 14.1 ms, scale 0.62, 49 calls, 850011 triangles

@@ -1,0 +1,61 @@
+PASS GPU is NVIDIA "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+PASS start screen ""
+PASS 3 on the start screen selects the rogue ""
+PASS Enter starts the game ""
+PASS KeyD moves 43.5804393932558
+PASS KeyA moves -43.49170895774671
+PASS KeyS moves 43.5804393932558
+PASS KeyW moves -43.49170895774671
+PASS ArrowRight moves 21.21331324005689
+PASS key 1 gives dancer ""
+PASS dancer: J J J is a chain ["j1","j2","j3"]
+PASS dancer: K strong attack "k"
+PASS dancer: hold K special "h"
+PASS dancer: Space dodge "dodge"
+PASS dancer: J in the dodge "dj"
+PASS dancer: no invalid number ""
+PASS key 2 gives gunner ""
+PASS gunner: J J J is a chain ["j1","j2","j3"]
+PASS gunner: K strong attack "k"
+PASS gunner: hold K special "h"
+PASS gunner: Space dodge "dodge"
+PASS gunner: J in the dodge "dj"
+PASS gunner: no invalid number ""
+PASS key 3 gives rogue ""
+PASS rogue: J J J is a chain ["j1","j2","j3"]
+PASS rogue: K strong attack "k"
+PASS rogue: hold K special "h"
+PASS rogue: Space dodge "dodge"
+PASS rogue: J in the dodge "dj"
+PASS rogue: no invalid number ""
+PASS input buffer keeps a press for the cancel window "j2"
+PASS T changes the arena ""
+PASS H shows hit boxes ""
+PASS enemies hurt a player who stands still ""
+PASS no enemy sinks below the ground 0
+PASS enemies can be defeated 5
+PASS slow motion for the last hit ""
+PASS combo counter 10
+PASS a new wave comes 2
+PASS health 0: the fighter falls ""
+PASS and stands up again 100
+PASS T: third arena ""
+PASS the bell rings ""
+PASS Esc pauses ""
+PASS time stands still in the pause ""
+PASS M continues ""
+PASS L: low quality ""
+PASS L: high quality ""
+PASS P starts the showcase ""
+PASS the repeat is slow 0.25
+PASS D: next move ""
+PASS the showcase plays all 21 moves 21
+PASS P goes back to the game ""
+PASS sound has a signal ""
+PASS N: sound off ""
+PASS other window size ""
+PASS same state gives the same picture ""
+PASS fighter sprite: 24 colours and outline or fewer 25
+PASS pixels are whole blocks ""
+PASS no console errors []
+60 tests, ALL PASSED
