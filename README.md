@@ -35,9 +35,12 @@ One YouTube video showed 20 surprising things that people made with Claude Opus 
 <td width="25%" valign="top"><a href="https://az9713.github.io/opus-5.6-20-showcases/play.html#19"><img src="https://az9713.github.io/opus-5.6-20-showcases/assets/19.jpg" alt="Watch: Six million years of walking" width="100%"></a><br><b><a href="https://az9713.github.io/opus-5.6-20-showcases/play.html#19">19 Six million years of walking</a></b><br><sub>Watch · <a href="https://az9713.github.io/opus-5.6-20-showcases/development-journey.html#s19">How it was made</a> · <a href="https://az9713.github.io/opus-5.6-20-showcases/faults.html#f19">Faults</a></sub></td>
 <td width="25%" valign="top"><a href="https://az9713.github.io/opus-5.6-20-showcases/play.html#20"><img src="https://az9713.github.io/opus-5.6-20-showcases/assets/20.jpg" alt="Watch: Light Delivery" width="100%"></a><br><b><a href="https://az9713.github.io/opus-5.6-20-showcases/play.html#20">20 Light Delivery</a></b><br><sub>Watch · <a href="https://az9713.github.io/opus-5.6-20-showcases/development-journey.html#s20">How it was made</a> · <a href="https://az9713.github.io/opus-5.6-20-showcases/faults.html#f20">Faults</a></sub></td>
 </tr>
+<tr>
+<td width="25%" valign="top"><a href="https://az9713.github.io/opus-5.6-20-showcases/builds/21-traffic-jams/index.html"><img src="https://az9713.github.io/opus-5.6-20-showcases/assets/21.jpg" alt="Play: Traffic jams (under development)" width="100%"></a><br><b><a href="https://az9713.github.io/opus-5.6-20-showcases/builds/21-traffic-jams/index.html">21 Traffic jams</a></b><br><sub><b>Under development</b> · Play · <a href="https://github.com/az9713/opus-5.6-20-showcases/blob/main/builds/21-traffic-jams/REPORT.md">Report</a></sub></td>
+</tr>
 </table>
 
-> The games need a computer with a graphics card, a keyboard and a mouse. Open one at a time. Showcase 15 is a film of a Godot game; to walk yourself, see [Run it yourself](#run-it-yourself).
+> The games need a computer with a graphics card, a keyboard and a mouse. Open one at a time. Showcase 21 is our own idea, not from the video, and it is under development. Showcase 15 is a film of a Godot game; to walk yourself, see [Run it yourself](#run-it-yourself).
 
 ## Make your own
 
@@ -55,7 +58,7 @@ Three things to try today:
 
 | Page | What it explains |
 |---|---|
-| [Gallery](https://az9713.github.io/opus-5.6-20-showcases/gallery.html) | All 20 results, each with its objective and its largest faults |
+| [Gallery](https://az9713.github.io/opus-5.6-20-showcases/gallery.html) | All 20 results and showcase 21 (under development), each with its objective and its largest faults |
 | [Playbook](https://az9713.github.io/opus-5.6-20-showcases/playbook.html) | How to find a bold idea and take it to a first version |
 | [Development journey](https://az9713.github.io/opus-5.6-20-showcases/development-journey.html) | The full process: one chapter for each showcase, with objective, steps, files, decisions, errors and lessons |
 | [Known faults](https://az9713.github.io/opus-5.6-20-showcases/faults.html) | What is wrong in each result, how it was found, and where the cause is in the code |
@@ -114,7 +117,7 @@ The films here are smaller copies of the rendered films. Single frames, caches a
 
 ## Status
 
-All 20 are first versions, made on 25 and 26 December 2026. No person has listened to the sound or tested all games. If you find a fault that is not on the [list](https://az9713.github.io/opus-5.6-20-showcases/faults.html), open an issue.
+All 20 are first versions, made on 25 and 26 December 2026. Showcase 21 is under development. No person has listened to the sound or tested all games. If you find a fault that is not on the [list](https://az9713.github.io/opus-5.6-20-showcases/faults.html), open an issue.
 
 ## Licence
 
