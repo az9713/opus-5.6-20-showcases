@@ -341,7 +341,7 @@ for j in byj:
     for c in byj[j]:
         for x in conn[c]['x']:
             if conn[x]['e']!=conn[c]['e']: cf[conn[c]['e']].add(conn[x]['e'])
-    big=[i for i in ins if edges[i]['c']>=2 and any(edges[k]['c']>=2 and steep(i,k) for k in cf[i])]; sig=len(big)>=2 and sum(edges[i]['n'] for i in ins)>=4 and not any(edges[i]['st']['ra'] for i in ins) and max(edges[i]['c'] for i in ins)<5 and not (len(ins)==2 and len(outof[j])==1 and max(edges[i]['n'] for i in ins)<2)
+    big=[i for i in ins if edges[i]['c']>=2 and any(edges[k]['c']>=2 and steep(i,k) for k in cf[i])]; sig=len(big)>=2 and sum(edges[i]['n'] for i in ins)>=4 and not any(edges[i]['st']['ra'] for i in ins) and not (len(ins)==2 and len(outof[j])==1 and max(edges[i]['n'] for i in ins)<2)
     ph=[]
     for i in sorted(ins,key=lambda i:-edges[i]['n']*edges[i]['c']):
         for p in ph:
@@ -411,6 +411,7 @@ for j,cs in byj.items():
     if abs(np.mean([conn[c]['p'][:,2].mean() for c in cs]))<.4: low.append(unary_union([conn[c]['ls'].buffer(W/2+.5,quad_segs=3) for c in cs]).buffer(3).buffer(-3))
 for c,f,b,_ in strips:
     if abs(c[:,2]).max()<.4: low.append(LineString(c[:,:2]).buffer((f+b)*W/2+.5,cap_style='flat'))
+land=[p for p in geo(FR.difference(unary_union(sea))) if p.geom_type=='Polygon' and p.area>4]
 rd=unary_union(low).buffer(1.2).buffer(-1.2).simplify(.12).intersection(FR); rd=[p for p in geo(rd) if p.geom_type=='Polygon']
 # --- 13. trees: parks and street sides
 tr=[]; rg=np.random.default_rng(9); no=STRtree([*bp,*rd,*sea]); nog=[*bp,*rd,*sea]; rx,rz=best[1],best[2]
@@ -452,7 +453,7 @@ eid=[]; out=dict(bounds=[round(v,1) for v in FR.bounds],ring=[round(float(rx),1)
  edges=[dict(n=e['n'],c=e['c'],v=e['v'],i=int(e['a']<0),o=int(e['b']<0),k=e['k'],j=ix.get(e['jb'],-1) if e['b']>=0 else -1,l=[r1(l) for l in e['lanes']]) for e in edges],
  conn=[[c['e'],c['l'],c['g'],c['o'],ix[c['j']],round(c['T']),r1(c['p']),c['x']] for c in conn],
  junc=[dict(p=[round(float(v),1) for v in j['x']],s=int(j['sig']),ph=j['ph']) for j in J],
- strips=[[f,b,k,r1(c)] for c,f,b,k in strips],road=[tri(p) for p in rd],sea=[tri(p) for p in sea],park=[tri(p) for p in park],bld=[[h,m,*[round(float(v),1) for v in c.ravel()]] for h,m,c in bl],trees=[round(float(v),1) for t in tr for v in t],avenue=bestc[1])
+ strips=[[f,b,k,r1(c)] for c,f,b,k in strips],road=[tri(p) for p in rd],sea=[tri(p) for p in sea],land=[tri(p) for p in land],park=[tri(p) for p in park],bld=[[h,m,*[round(float(v),1) for v in c.ravel()]] for h,m,c in bl],trees=[round(float(v),1) for t in tr for v in t],avenue=bestc[1])
 json.dump(out,open('city.json','w'),separators=(',',':')); print('city.json KB',os.path.getsize('city.json')//1024)
 # --- debug picture
 from PIL import Image,ImageDraw

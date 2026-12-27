@@ -1,0 +1,59 @@
+<!doctype html><!-- This page contains three.js r188 (https://threejs.org), changed only by the packing tool.
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+Other credits: © OpenStreetMap contributors, ODbL, for the map. --><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kembara Bay: jams from nothing</title>
+<style>
+:root{--ink:#f1e9dc;--dim:#b3a99c;--brass:#c79a62;--line:rgba(199,154,98,.38);--red:#ff4a30;--amber:#ffb03a;--cool:#a9d2ff;--serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:system-ui,"Segoe UI",sans-serif}
+*{box-sizing:border-box}#ui,#ov dl,#ov button{user-select:none;-webkit-user-select:none}html,body{margin:0;height:100%;overflow:hidden;background:#08070a;color:var(--ink);font:14px/1.45 var(--sans)}canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none;cursor:grab}canvas#c.car{cursor:pointer}canvas#c.pull{cursor:grabbing}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--cool);outline-offset:3px}
+#ui{position:fixed;inset:0;pointer-events:none;transition:opacity .8s}#ui>*{pointer-events:auto}.off{opacity:0!important;visibility:hidden}
+#name{position:absolute;left:28px;top:22px;pointer-events:none}#name b{font:400 26px/1.1 var(--serif);letter-spacing:.01em;display:block}#name span{color:var(--dim)}
+#nav{position:absolute;right:28px;top:24px;display:flex;gap:20px}#nav button{padding:5px 0;border-bottom:1px solid transparent;color:var(--dim)}#nav button:hover{color:var(--ink)}#nav button[aria-pressed=true]{color:var(--ink);border-color:var(--brass)}#nav i{width:1px;background:var(--line)}
+#ui{text-shadow:0 1px 6px rgba(0,0,0,.75)}
+#say{position:absolute;left:0;right:0;bottom:168px;text-align:center;font:400 25px/1.35 var(--serif);text-wrap:balance;padding:0 8vw;pointer-events:none;text-shadow:0 1px 14px #000,0 0 3px #000;transition:opacity .6s}
+#bar{position:absolute;left:0;right:0;bottom:0;padding:34px 28px 16px;background:linear-gradient(transparent,rgba(8,6,9,.82) 34%)}
+#sw{display:grid;grid-template-columns:repeat(7,1fr);gap:22px}.sw{border-top:1px solid var(--line);padding-top:8px;position:relative}.sw.on{border-color:var(--brass)}.sw.on:before{content:"";position:absolute;left:0;top:-2px;width:26px;height:3px;background:var(--brass)}
+.sw .h{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left}.sw kbd{font:400 17px var(--serif);color:var(--brass)}.sw .v{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}.sw .n{color:var(--dim);white-space:nowrap}.sw.on .n{color:var(--ink)}
+input[type=range]{appearance:none;width:100%;height:24px;margin:2px 0 0;background:none;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--brass) var(--p,50%),rgba(255,255,255,.22) var(--p,50%))}input[type=range]::-moz-range-track{height:2px;background:rgba(255,255,255,.25)}input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:var(--ink);margin-top:-6.5px}input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:var(--ink)}
+.tg{display:block;width:44px;height:20px;border:1px solid rgba(255,255,255,.4);border-radius:10px;margin-top:5px;position:relative}.tg:after{content:"";position:absolute;top:2px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--dim);transition:left .18s}.tg[aria-checked=true]{border-color:var(--brass)}.tg[aria-checked=true]:after{left:25px;background:var(--ink)}
+#what{height:42px;margin-top:8px;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:24px}#what p{margin:0;flex:1;max-width:110ch}#cred{color:var(--dim);font-size:12px;white-space:nowrap}#cred a{color:inherit}
+#g{position:absolute;right:28px;top:78px;width:318px;background:rgba(10,8,12,.62);padding:12px 14px 10px}#g h2{font:400 16px/1.2 var(--serif);margin:0 0 2px}#g p{margin:0 0 6px;color:var(--dim);font-size:12px;line-height:1.35}#g canvas{display:block;width:290px}#g h2+p+canvas+h2{margin-top:12px}
+#card{position:absolute;left:28px;top:96px;width:292px;background:rgba(10,8,12,.62);padding:12px 14px}#card h2{font:400 18px var(--serif);margin:0;display:flex;justify-content:space-between}#card canvas{display:block;width:264px;margin:8px 0}#card p{margin:8px 0 0}#card .b{border:1px solid var(--brass);padding:7px 12px}#card .b:hover{background:rgba(199,154,98,.2)}#x{color:var(--dim);font:20px/1 var(--sans)}
+#key{display:flex;gap:14px;font-size:12px;color:var(--dim);margin-top:8px}#key span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--k)}
+#ov{position:fixed;inset:0;display:grid;align-items:safe center;overflow:auto;padding:24px 7vw;background:linear-gradient(90deg,rgba(6,5,8,.88) 0,rgba(6,5,8,.62) 42%,transparent 74%);transition:opacity .7s,visibility .7s}#ov>div{max-width:520px}#ov h1{font:400 58px/1.02 var(--serif);margin:0 0 16px;letter-spacing:-.01em}#ov .l{font:400 21px/1.42 var(--serif);margin:0 0 24px;color:#ded4c6}#ov dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 20px;margin:0 0 26px}#ov dt{color:var(--brass)}#ov dd{margin:0;color:#d6cdc0}#go{background:var(--ink);color:#171014;padding:12px 26px;font-size:16px;font-weight:600}#go:hover{background:#fff}#ov .s{color:var(--dim);font-size:12.5px;margin:22px 0 0;max-width:56ch}#ov .o{display:flex;gap:22px;margin:18px 0 0}#ov .o button{color:var(--dim);border-bottom:1px solid var(--line)}#ov .o button:hover{color:var(--ink)}
+#clk{position:absolute;left:28px;top:80px;color:var(--dim);font-variant-numeric:tabular-nums;pointer-events:none}#pull{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#err{position:fixed;left:20px;bottom:20px;max-width:70ch;color:#ffb0a0}
+@media(max-width:1180px){.sw .n{white-space:normal;font-size:12.5px;line-height:1.2}#sw{gap:14px}}
+@media(max-width:820px){#sw{grid-template-columns:repeat(7,132px);overflow-x:auto;padding-bottom:6px}#bar{padding:24px 14px 10px}#say{font-size:19px;bottom:180px}#name{left:14px;top:12px}#name span{display:none}#nav{right:12px;top:46px;left:14px;gap:0 13px;flex-wrap:wrap}#g{right:auto;left:14px;top:118px;width:192px;padding:8px}#g canvas{width:176px}#g p{display:none}#card{left:14px;top:118px;width:230px}#card canvas{width:202px}#what{height:auto;min-height:48px;font-size:13.5px;flex-wrap:wrap;gap:4px}#clk{display:none}#ov{background:rgba(6,5,8,.8);overflow:auto;padding:20px}#ov h1{font-size:40px}#ov .l{font-size:18px}body.card #g{display:none}}
+@media(max-height:640px) and (min-width:821px){#g p{display:none}#g{top:64px}}@media(max-height:600px){#g h2+p+canvas+h2,#g #sq,#g #st{display:none}}@media(max-height:480px){#g{display:none}#say{bottom:130px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><canvas id="c"></canvas><svg id="pull"><line id="pl" stroke="#fff0c8" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" visibility="hidden"/><text id="pt" fill="#fff0c8" font-size="14" font-family="system-ui,sans-serif" visibility="hidden"></text></svg>
+<div id="ui" class="off"><div id="name"><b>Kembara Bay</b><span>Jams that come from nothing</span></div><div id="clk"></div>
+<nav id="nav"><button id="vr">Ring</button><button id="vc">City</button><button id="va">Avenue</button><i></i><button id="sp" title="T">Time 1&times;</button><button id="pa" title="Space">Pause</button><i></i><button id="lq" title="L">High quality</button><button id="me" title="Esc">Menu</button></nav>
+<section id="g"><h2>Flow and density</h2><p id="gp"></p><canvas id="fd"></canvas><h2>Place and time</h2><p id="sq"></p><canvas id="st"></canvas></section>
+<section id="card" class="off"><h2><span id="cn">Car</span><button id="x" aria-label="Close">&times;</button></h2><canvas id="cs"></canvas><button class="b" id="who">Who started it?</button><p id="wt"></p></section>
+<div id="say" aria-live="polite"></div>
+<div id="bar"><div id="sw"></div><div id="what"><p id="wh"></p><span id="cred">Map: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL. Signals are invented.</span></div></div></div>
+<div id="ov"><div><h1>A jam from nothing</h1><p class="l">22 cars drive on a small ring. No accident, no narrow road, no signal. Watch what happens.</p>
+<dl><dt>Drag, scroll</dt><dd>turn the table, come nearer; right button or two fingers move it</dd><dt>Click a car</dt><dd>follow it</dd><dt>Press a car, drag back</dt><dd>it brakes, and a wave starts</dd><dt>1 to 7</dt><dd>the seven switches</dd><dt>Space, T, R</dt><dd>pause, faster time, start the ring again</dd><dt>L, M, Esc</dt><dd>quality, sound, this page</dd></dl>
+<button id="go">Start</button><div class="o"><button id="rp">See the opening again</button><button id="so">Sound: off</button><button id="cb">Colour check: off</button></div>
+<p class="s">Kembara Bay is an invented name. The streets, buildings and water come from &copy; OpenStreetMap contributors, ODbL. The map has no traffic signals: a rule of ours puts them there, so they are not the real ones. The cars are a model, not a count of real traffic.</p></div></div><div id="err"></div>
+<script>/*BUNDLE*/</script></body></html>
