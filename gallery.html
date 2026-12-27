@@ -26,6 +26,7 @@ a{color:var(--b)}
 .main:hover{background:#5eead4}
 a:focus-visible,video:focus-visible{outline:2px solid var(--a);outline-offset:3px}
 ul{margin:10px 0 0;padding-left:20px;color:var(--soft)}li{margin:4px 0}
+.dev{display:inline-block;background:var(--a);color:#3b1503;font-size:13px;font-weight:600;line-height:1.3;border-radius:6px;padding:3px 8px;margin-left:10px;vertical-align:2px}
 .aim{color:var(--text);margin:2px 0 8px}
 </style>
 </head>
@@ -44,7 +45,7 @@ ul{margin:10px 0 0;padding-left:20px;color:var(--soft)}li{margin:4px 0}
 <p class="hint">Each one opens in a new tab. Open one game at a time, because they use the same GPU. Esc or M shows the keys.</p>
 <div class="grid" id="play"></div>
 
-<p>All 20 showcases are finished first versions. Status: 26 December 2026, 19:05.</p>
+<p>All 20 showcases from the video are finished first versions. Showcase 21 is our own idea and is under development. Status: 26 December 2026, 19:05.</p>
 </main>
 <script>
 // One line for each showcase: [number, title, folder, film file or '' for a page, facts, largest faults, [[link text, path]...]]
@@ -69,7 +70,10 @@ const LIST = [
 ['16','Skein, a website made of thread','builds/16-thread-website','','61 of 61 tests passed, 5 compare rounds','The first screen is too dark. On the Intel GPU it drops below 60 frames per second. Thanks to @tobiadonadon_: three headlines, the thread idea and the order of the sections come from their website "Ravel".',[]],
 ['18','Fjord jet','builds/18-fjord-jet','','3 compare rounds','The mirror image of the jet on the water is broken into patches.',[['Picture','final/b.jpg']]],
 ['01','Ocean splitter, pilot','pilot/01-ocean-splitter','','8 compare rounds','It is below the original. After Esc, the water and the sound continue.',[['Picture','final/a.jpg']]],
+['21','Traffic jams','builds/21-traffic-jams','','Own idea, not from the video. City tests passed: 30 minutes, 3,000 cars, no contacts. Frame rate on a graphics card not measured','The nearest cars are out of focus, and the buildings are plain blocks. Most red lines are queues at junctions, not jams from nothing.',[['Report','REPORT.md'],['Picture','final/c.png']]],
 ];
+// Showcases that are not finished
+const DEV = ['21'];
 // Objective and original of each showcase: [objective, creator, X post]
 const INFO = {"01": ["Test if one prompt can make a playable sea that opens and closes. The water must react to two hands, and the sea must contain a whale, a tornado and a ship.", "Haruk9an", "2136225898080989487"],
 "02": ["Make a nature film without a camera: a walk through grass, a shoe, a phone and rain, seen from the height of an ant. The size of each object must look correct.", "Jeremybtc", "2135816896213864585"],
@@ -90,7 +94,8 @@ const INFO = {"01": ["Test if one prompt can make a playable sea that opens and 
 "17": ["Calculate a storm sea from wave physics, and let a ship move on it correctly. Make a film of it, and a page where the visitor sails the ship.", "0xtobiet_", "2135237344240226717"],
 "18": ["Test how much a low budget can do: a jet flight above the water between fjord walls, with mirror images and spray, in less than one hour.", "pr0mptcat", "2135121704804548676"],
 "19": ["Tell a long history in one camera move: a figure walks from left to right through 12 periods, and body, tools and landscape change.", "bigoma_x", "2135616109868912682"],
-"20": ["Make a complete short comic film: a story, characters, drawing style, music and sound, all from code, with the same look in each shot.", "legit_api", "2135428661297959018"]};
+"20": ["Make a complete short comic film: a story, characters, drawing style, music and sound, all from code, with the same look in each shot.", "legit_api", "2135428661297959018"],
+"21": ["Show that a traffic jam needs no accident: 22 cars on a ring and 3,000 cars in a tabletop city make jams from nothing. Seven switches change how the drivers behave."]};
 const el = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); e.append(...c); return e; };
 for (const [no, title, dir, film, fact, bad, links] of LIST) {
   const [aim, who, post] = INFO[no];
@@ -102,9 +107,9 @@ for (const [no, title, dir, film, fact, bad, links] of LIST) {
   const go = el('div', { className: 'go' });
   if (!film) go.append(el('a', { className: 'main', href: home, target: '_blank', textContent: no === '16' ? 'Open' : 'Play' }));
   for (const [t, p] of links) go.append(el('a', { href: `${dir}/${p}`, target: '_blank', textContent: t }));
-  for (const [t, h] of [['How it was made', `development-journey.html#s${no}`], ['All known faults', `faults.html#f${no}`], [`Original by @${who}`, `https://x.com/${who}/status/${post}`]]) go.append(el('a', { href: h, target: '_blank', textContent: t }));
+  if (who) for (const [t, h] of [['How it was made', `development-journey.html#s${no}`], ['All known faults', `faults.html#f${no}`], [`Original by @${who}`, `https://x.com/${who}/status/${post}`]]) go.append(el('a', { href: h, target: '_blank', textContent: t }));
   document.getElementById(film ? 'watch' : 'play').append(el('article', {}, pic, el('div', { className: 'txt' },
-    el('h3', {}, el('span', { textContent: no }), title), el('div', { className: 'aim', textContent: aim }), el('div', { className: 'fact', textContent: fact }),
+    el('h3', {}, el('span', { textContent: no }), title, ...(DEV.includes(no) ? [el('b', { className: 'dev', textContent: 'Under development' })] : [])), el('div', { className: 'aim', textContent: aim }), el('div', { className: 'fact', textContent: fact }),
     el('div', { className: 'bad', textContent: 'Largest faults: ' + bad }), go)));
 }
 // One film at a time
